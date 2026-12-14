@@ -1,0 +1,267 @@
+{
+  "categoryId": "video_games",
+  "categoryName": "Video Games",
+  "source": "Open Trivia Database (opentdb.com)",
+  "questions": [
+    {
+      "id": "video_games_01",
+      "prompt": "Which \"Call Of Duty: Zombies\" map introduced the \"Staffs Of The Ancients\"?",
+      "options": [
+        "What is Shangri-La?",
+        "What is Revelations?",
+        "What is Nuketown?",
+        "What is Origins?"
+      ],
+      "correctOptionIndex": 3,
+      "pointValue": 100,
+      "difficulty": "easy"
+    },
+    {
+      "id": "video_games_02",
+      "prompt": "In most FPS video games such as Counter-Strike, shooting which part of the body does the highest damage?",
+      "options": [
+        "What is Head?",
+        "What is Chest?",
+        "What is Arm?",
+        "What is Leg?"
+      ],
+      "correctOptionIndex": 0,
+      "pointValue": 100,
+      "difficulty": "easy"
+    },
+    {
+      "id": "video_games_03",
+      "prompt": "What was Frank West's job in \"Dead Rising\"?",
+      "options": [
+        "What is Janitor?",
+        "What is Chef?",
+        "What is Photojournalist?",
+        "What is Taxi Driver?"
+      ],
+      "correctOptionIndex": 2,
+      "pointValue": 100,
+      "difficulty": "easy"
+    },
+    {
+      "id": "video_games_04",
+      "prompt": "Who is the main protagonist in the game Life is Strange: Before The Storm?",
+      "options": [
+        "Who is Frank Bowers?",
+        "Who is Max Caulfield?",
+        "Who is Rachel Amber?",
+        "Who is Chloe Price?"
+      ],
+      "correctOptionIndex": 3,
+      "pointValue": 100,
+      "difficulty": "easy"
+    },
+    {
+      "id": "video_games_05",
+      "prompt": "What game was used to advertise Steam?",
+      "options": [
+        "What is Half-Life?",
+        "What is Half-Life 2?",
+        "What is Counter-Strike 1.6?",
+        "What is Team Fortress?"
+      ],
+      "correctOptionIndex": 2,
+      "pointValue": 200,
+      "difficulty": "easy"
+    },
+    {
+      "id": "video_games_06",
+      "prompt": "In the 2002 video game \"Kingdom Hearts\", how many Keyblades are usable?",
+      "options": [
+        "What is 16?",
+        "What is 15?",
+        "What is 18?",
+        "What is 13?"
+      ],
+      "correctOptionIndex": 2,
+      "pointValue": 200,
+      "difficulty": "easy"
+    },
+    {
+      "id": "video_games_07",
+      "prompt": "How many playable characters are there in Yakuza 5?",
+      "options": [
+        "Who is 1?",
+        "Who is 3?",
+        "Who is 5?",
+        "Who is 2?"
+      ],
+      "correctOptionIndex": 2,
+      "pointValue": 200,
+      "difficulty": "easy"
+    },
+    {
+      "id": "video_games_08",
+      "prompt": "Which character in Undertale tells you that you're \"gonna have a bad time\"?",
+      "options": [
+        "Who is Asgore?",
+        "Who is Asriel Dreemurr?",
+        "Who is Sans?",
+        "Who is Undyne?"
+      ],
+      "correctOptionIndex": 2,
+      "pointValue": 200,
+      "difficulty": "easy"
+    },
+    {
+      "id": "video_games_09",
+      "prompt": "Which of these was NOT a launch title for the Nintendo 64?",
+      "options": [
+        "What is Pilotwings 64?",
+        "What is Mario Kart 64?",
+        "What is Saikyō Habu Shōgi?",
+        "What is Super Mario 64?"
+      ],
+      "correctOptionIndex": 1,
+      "pointValue": 300,
+      "difficulty": "medium"
+    },
+    {
+      "id": "video_games_10",
+      "prompt": "Who is the main character in the video game \"Just Cause 3\"?",
+      "options": [
+        "Who is Rico Rodriguez?",
+        "Who is Tom Sheldon?",
+        "Who is Mario Frigo?",
+        "Who is Marcus Holloway?"
+      ],
+      "correctOptionIndex": 0,
+      "pointValue": 300,
+      "difficulty": "medium"
+    },
+    {
+      "id": "video_games_11",
+      "prompt": "Which one of these games wasn't released in 2016?",
+      "options": [
+        "What is Tom Clancy's The Division?",
+        "What is Hitman?",
+        "What is Metal Gear Solid V?",
+        "What is Killing Floor 2?"
+      ],
+      "correctOptionIndex": 2,
+      "pointValue": 300,
+      "difficulty": "medium"
+    },
+    {
+      "id": "video_games_12",
+      "prompt": "Which of these \"Worms\" games featured 3D gameplay?",
+      "options": [
+        "What is Worms Reloaded?",
+        "What is Worms W.M.D?",
+        "What is Worms: Open Warfare 2?",
+        "What is Worms 4: Mayhem?"
+      ],
+      "correctOptionIndex": 3,
+      "pointValue": 300,
+      "difficulty": "medium"
+    },
+    {
+      "id": "video_games_13",
+      "prompt": "What character is NOT apart of the Grand Theft Auto series?",
+      "options": [
+        "Who is Tommy Vercetti?",
+        "Who is Lester Crest?",
+        "Who is Michael Cardenas?",
+        "Who is Packie McReary?"
+      ],
+      "correctOptionIndex": 2,
+      "pointValue": 400,
+      "difficulty": "medium"
+    },
+    {
+      "id": "video_games_14",
+      "prompt": "In \"Overwatch\", what is the name of Mercy's \"ultimate ability\"?",
+      "options": [
+        "What is Earthshatter?",
+        "What is Molten Core?",
+        "What is Valkyrie?",
+        "What is Rocket Barrage?"
+      ],
+      "correctOptionIndex": 2,
+      "pointValue": 400,
+      "difficulty": "medium"
+    },
+    {
+      "id": "video_games_15",
+      "prompt": "In the \"Call Of Duty: Zombies\" map \"Origins\", how many steps are there to upgrade a Staff?",
+      "options": [
+        "What is 4?",
+        "What is 5?",
+        "What is 7?",
+        "What is 3?"
+      ],
+      "correctOptionIndex": 0,
+      "pointValue": 400,
+      "difficulty": "medium"
+    },
+    {
+      "id": "video_games_16",
+      "prompt": "Who are the two protagonists of the game Yakuza 0?",
+      "options": [
+        "Who are Kazuma Kiryu and Goro Majima?",
+        "Who are Shintaro Kazama and Kazuma Kiryu?",
+        "Who are Keiji Shibusawa and Daisaku Kuze?",
+        "Who are Akira Nishikiyama and Tetsu Tachibana?"
+      ],
+      "correctOptionIndex": 0,
+      "pointValue": 400,
+      "difficulty": "medium"
+    },
+    {
+      "id": "video_games_17",
+      "prompt": "The Internet Meme \"All your base are belong to us\" is based on the poorly translated English Version of which Video Game?",
+      "options": [
+        "What is Wing Commander?",
+        "What is F-Zero?",
+        "What is Star Wars: X-Wing?",
+        "What is Zero Wing?"
+      ],
+      "correctOptionIndex": 3,
+      "pointValue": 500,
+      "difficulty": "hard"
+    },
+    {
+      "id": "video_games_18",
+      "prompt": "During development of \"Super Mario World\", Yoshi's hard saddle was originally which of these?",
+      "options": [
+        "What is a shell?",
+        "What is a spike?",
+        "What is a slide of Gelatin?",
+        "What is a poffin?"
+      ],
+      "correctOptionIndex": 0,
+      "pointValue": 500,
+      "difficulty": "hard"
+    },
+    {
+      "id": "video_games_19",
+      "prompt": "In Disney's \"Toontown Online\", which of these species wasn't available as a Toon?",
+      "options": [
+        "What is Cow?",
+        "What is Bear?",
+        "What is Pig?",
+        "What is Monkey?"
+      ],
+      "correctOptionIndex": 0,
+      "pointValue": 500,
+      "difficulty": "hard"
+    },
+    {
+      "id": "video_games_20",
+      "prompt": "Which car did not appear in the 2002 Lego Game: Drome Racers?",
+      "options": [
+        "What is Behemoth?",
+        "What is Wasp?",
+        "What is Raptor?",
+        "What is Hornet?"
+      ],
+      "correctOptionIndex": 1,
+      "pointValue": 500,
+      "difficulty": "hard"
+    }
+  ]
+}

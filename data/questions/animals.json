@@ -1,0 +1,267 @@
+{
+  "categoryId": "animals",
+  "categoryName": "Wildlife & Animals",
+  "source": "Open Trivia Database (opentdb.com)",
+  "questions": [
+    {
+      "id": "animals_01",
+      "prompt": "Which is the national animal of India?",
+      "options": [
+        "What is Lion?",
+        "What is Horse?",
+        "What is Camel?",
+        "What is Tiger?"
+      ],
+      "correctOptionIndex": 3,
+      "pointValue": 100,
+      "difficulty": "easy"
+    },
+    {
+      "id": "animals_02",
+      "prompt": "What color is a Steller's Jay?",
+      "options": [
+        "What is blue and black?",
+        "What is grey and black?",
+        "What is blue and white?",
+        "What is blue and grey?"
+      ],
+      "correctOptionIndex": 0,
+      "pointValue": 100,
+      "difficulty": "easy"
+    },
+    {
+      "id": "animals_03",
+      "prompt": "Hippocampus is the Latin name for which marine creature?",
+      "options": [
+        "What is Seahorse?",
+        "What is Octopus?",
+        "What is Whale?",
+        "What is Dolphin?"
+      ],
+      "correctOptionIndex": 0,
+      "pointValue": 100,
+      "difficulty": "easy"
+    },
+    {
+      "id": "animals_04",
+      "prompt": "What is Grumpy Cat's real name?",
+      "options": [
+        "What is Sauce?",
+        "What is Tardar Sauce?",
+        "What is Minnie?",
+        "What is Broccoli?"
+      ],
+      "correctOptionIndex": 1,
+      "pointValue": 100,
+      "difficulty": "easy"
+    },
+    {
+      "id": "animals_05",
+      "prompt": "What colour is the female blackbird?",
+      "options": [
+        "What is White?",
+        "What is Black?",
+        "What is Yellow?",
+        "What is Brown?"
+      ],
+      "correctOptionIndex": 3,
+      "pointValue": 200,
+      "difficulty": "easy"
+    },
+    {
+      "id": "animals_06",
+      "prompt": "What is the fastest animal?",
+      "options": [
+        "What is Peregrine Falcon?",
+        "What is Horsefly?",
+        "What is Cheetah?",
+        "What is Golden Eagle?"
+      ],
+      "correctOptionIndex": 0,
+      "pointValue": 200,
+      "difficulty": "medium"
+    },
+    {
+      "id": "animals_07",
+      "prompt": "A carnivorous animal eats flesh, what does a nucivorous animal eat?",
+      "options": [
+        "What is Fruit?",
+        "What is Nuts?",
+        "What is Nothing?",
+        "What is Seaweed?"
+      ],
+      "correctOptionIndex": 1,
+      "pointValue": 200,
+      "difficulty": "medium"
+    },
+    {
+      "id": "animals_08",
+      "prompt": "The now extinct species \"Thylacine\" was native to where?",
+      "options": [
+        "What is Tasmania, Australia?",
+        "What is Baluchistan, Pakistan?",
+        "What is Oregon, United States?",
+        "What is Wallachia, Romania?"
+      ],
+      "correctOptionIndex": 0,
+      "pointValue": 200,
+      "difficulty": "medium"
+    },
+    {
+      "id": "animals_09",
+      "prompt": "What type of animal is a natterjack?",
+      "options": [
+        "What is Fish?",
+        "What is Bird?",
+        "What is Insect?",
+        "What is Toad?"
+      ],
+      "correctOptionIndex": 3,
+      "pointValue": 300,
+      "difficulty": "medium"
+    },
+    {
+      "id": "animals_10",
+      "prompt": "\"Decapods\" are an order of ten-footed crustaceans.  Which of these are NOT decapods?",
+      "options": [
+        "What is Crabs?",
+        "What is Krill?",
+        "What is Shrimp?",
+        "What is Lobsters?"
+      ],
+      "correctOptionIndex": 1,
+      "pointValue": 300,
+      "difficulty": "medium"
+    },
+    {
+      "id": "animals_11",
+      "prompt": "What is the name for a male bee that comes from an unfertilized egg?",
+      "options": [
+        "What is Male?",
+        "What is Worker?",
+        "What is Soldier?",
+        "What is Drone?"
+      ],
+      "correctOptionIndex": 3,
+      "pointValue": 300,
+      "difficulty": "medium"
+    },
+    {
+      "id": "animals_12",
+      "prompt": "What is the scientific name of the Common Chimpanzee?",
+      "options": [
+        "What is Pan paniscus?",
+        "What is Gorilla gorilla?",
+        "What is Panthera leo?",
+        "What is Pan troglodytes?"
+      ],
+      "correctOptionIndex": 3,
+      "pointValue": 300,
+      "difficulty": "medium"
+    },
+    {
+      "id": "animals_13",
+      "prompt": "What is the common term for bovine spongiform encephalopathy (BSE)?",
+      "options": [
+        "What is Weil's disease?",
+        "What is Mad Cow disease?",
+        "What is Milk fever?",
+        "What is Foot-and-mouth disease?"
+      ],
+      "correctOptionIndex": 1,
+      "pointValue": 400,
+      "difficulty": "medium"
+    },
+    {
+      "id": "animals_14",
+      "prompt": "Unlike on most salamanders, this part of a newt is flat?",
+      "options": [
+        "What is Tail?",
+        "What is Feet?",
+        "What is Head?",
+        "What is Teeth?"
+      ],
+      "correctOptionIndex": 0,
+      "pointValue": 400,
+      "difficulty": "hard"
+    },
+    {
+      "id": "animals_15",
+      "prompt": "Which species is a \"mountain chicken\"?",
+      "options": [
+        "What is Horse?",
+        "What is Frog?",
+        "What is Chicken?",
+        "What is Fly?"
+      ],
+      "correctOptionIndex": 1,
+      "pointValue": 400,
+      "difficulty": "hard"
+    },
+    {
+      "id": "animals_16",
+      "prompt": "What is the Gray Wolf's scientific name?",
+      "options": [
+        "What is Canis Lupus?",
+        "What is Canis Aureus?",
+        "What is Canis Latrans?",
+        "What is Canis Lupus Lycaon?"
+      ],
+      "correctOptionIndex": 0,
+      "pointValue": 400,
+      "difficulty": "hard"
+    },
+    {
+      "id": "animals_17",
+      "prompt": "To which biological phylum do all mammals, birds and reptiles belong?",
+      "options": [
+        "What is Placazoa?",
+        "What is Annelida?",
+        "What is Echinodermata?",
+        "What is Chordata?"
+      ],
+      "correctOptionIndex": 3,
+      "pointValue": 500,
+      "difficulty": "hard"
+    },
+    {
+      "id": "animals_18",
+      "prompt": "What scientific suborder does the family Hyaenidae belong to?",
+      "options": [
+        "What is Caniformia?",
+        "What is Ciconiiformes?",
+        "What is Haplorhini?",
+        "What is Feliformia?"
+      ],
+      "correctOptionIndex": 3,
+      "pointValue": 500,
+      "difficulty": "hard"
+    },
+    {
+      "id": "animals_19",
+      "prompt": "What is the average amount of chinchillas born into a single litter?",
+      "options": [
+        "What is 15-18?",
+        "What is 10-15?",
+        "What is 5-8?",
+        "What is 2-3?"
+      ],
+      "correctOptionIndex": 3,
+      "pointValue": 500,
+      "difficulty": "hard"
+    },
+    {
+      "id": "animals_20",
+      "prompt": "What is the scientific name of the Budgerigar?",
+      "options": [
+        "What is Nymphicus hollandicus?",
+        "What is Ara macao?",
+        "What is Pyrrhura molinae?",
+        "What is Melopsittacus undulatus?"
+      ],
+      "correctOptionIndex": 3,
+      "pointValue": 500,
+      "difficulty": "hard"
+    }
+  ]
+}

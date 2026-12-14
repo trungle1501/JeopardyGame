@@ -1,0 +1,267 @@
+{
+  "categoryId": "general_knowledge",
+  "categoryName": "General Knowledge",
+  "source": "Open Trivia Database (opentdb.com)",
+  "questions": [
+    {
+      "id": "general_knowledge_01",
+      "prompt": "How many letters are in the English alphabet?",
+      "options": [
+        "What is 26?",
+        "What is 17?",
+        "What is 30?",
+        "What is 5?"
+      ],
+      "correctOptionIndex": 0,
+      "pointValue": 100,
+      "difficulty": "easy"
+    },
+    {
+      "id": "general_knowledge_02",
+      "prompt": "What do the letters of the fast food chain KFC stand for?",
+      "options": [
+        "What is Kiwi Food Cut?",
+        "What is Kentucky Fresh Cheese?",
+        "What is Kibbled Freaky Cow?",
+        "What is Kentucky Fried Chicken?"
+      ],
+      "correctOptionIndex": 3,
+      "pointValue": 100,
+      "difficulty": "easy"
+    },
+    {
+      "id": "general_knowledge_03",
+      "prompt": "On a dartboard, what number is directly opposite No. 1?",
+      "options": [
+        "What is 15?",
+        "What is 12?",
+        "What is 20?",
+        "What is 19?"
+      ],
+      "correctOptionIndex": 3,
+      "pointValue": 100,
+      "difficulty": "easy"
+    },
+    {
+      "id": "general_knowledge_04",
+      "prompt": "Which country has the Union Jack in its flag?",
+      "options": [
+        "What is New Zealand?",
+        "What is South Africa?",
+        "What is Canada?",
+        "What is Hong Kong?"
+      ],
+      "correctOptionIndex": 0,
+      "pointValue": 100,
+      "difficulty": "easy"
+    },
+    {
+      "id": "general_knowledge_05",
+      "prompt": "What do sailors call the front of a boat?",
+      "options": [
+        "What is Port?",
+        "What is Stern?",
+        "What is Starboard?",
+        "What is Bow?"
+      ],
+      "correctOptionIndex": 3,
+      "pointValue": 200,
+      "difficulty": "easy"
+    },
+    {
+      "id": "general_knowledge_06",
+      "prompt": "What do sailors call the back of a boat?",
+      "options": [
+        "What is Stern?",
+        "What is Starboard?",
+        "What is Bow?",
+        "What is Port?"
+      ],
+      "correctOptionIndex": 0,
+      "pointValue": 200,
+      "difficulty": "easy"
+    },
+    {
+      "id": "general_knowledge_07",
+      "prompt": "When was the website reddit founded ?",
+      "options": [
+        "What is 2008?",
+        "What is 2006?",
+        "What is 2005?",
+        "What is 2004?"
+      ],
+      "correctOptionIndex": 2,
+      "pointValue": 200,
+      "difficulty": "easy"
+    },
+    {
+      "id": "general_knowledge_08",
+      "prompt": "If you are caught \"Goldbricking\", what are you doing wrong?",
+      "options": [
+        "What is Slacking?",
+        "What is Cheating?",
+        "What is Stealing?",
+        "What is Smoking?"
+      ],
+      "correctOptionIndex": 0,
+      "pointValue": 200,
+      "difficulty": "easy"
+    },
+    {
+      "id": "general_knowledge_09",
+      "prompt": "Which is the most popular spoken language in the Southern Hemisphere?",
+      "options": [
+        "What is English?",
+        "What is Spanish?",
+        "What is French?",
+        "What is Portuguese?"
+      ],
+      "correctOptionIndex": 3,
+      "pointValue": 300,
+      "difficulty": "medium"
+    },
+    {
+      "id": "general_knowledge_10",
+      "prompt": "Only 9% of US Households owned a television in",
+      "options": [
+        "What is 1969?",
+        "What is 1965?",
+        "What is 1950?",
+        "What is 1913?"
+      ],
+      "correctOptionIndex": 2,
+      "pointValue": 300,
+      "difficulty": "medium"
+    },
+    {
+      "id": "general_knowledge_11",
+      "prompt": "When was Nintendo founded?",
+      "options": [
+        "What is October 19th, 1891?",
+        "What is September 23rd, 1889?",
+        "What is December 27th, 1894?",
+        "What is March 4th, 1887?"
+      ],
+      "correctOptionIndex": 1,
+      "pointValue": 300,
+      "difficulty": "medium"
+    },
+    {
+      "id": "general_knowledge_12",
+      "prompt": "In a standard set of playing cards, which is the only king without a moustache?",
+      "options": [
+        "Who is Diamonds?",
+        "Who is Spades?",
+        "Who is Clubs?",
+        "Who is Hearts?"
+      ],
+      "correctOptionIndex": 3,
+      "pointValue": 300,
+      "difficulty": "medium"
+    },
+    {
+      "id": "general_knowledge_13",
+      "prompt": "The new One World Trade Center in Manhattan, New York City was designed by which architect?",
+      "options": [
+        "What is Bjarke Ingels?",
+        "What is Michael Arad?",
+        "What is Fumihiko Maki?",
+        "What is David Childs?"
+      ],
+      "correctOptionIndex": 3,
+      "pointValue": 400,
+      "difficulty": "medium"
+    },
+    {
+      "id": "general_knowledge_14",
+      "prompt": "Which mountain has the highest peak in Africa?",
+      "options": [
+        "What is Mount Kenya, Kenya?",
+        "What is Mount Kilimanjaro, Tanzania?",
+        "What is Mount Stanley, DR Congo/Uganda?",
+        "What is Mount Speke, Uganda?"
+      ],
+      "correctOptionIndex": 1,
+      "pointValue": 400,
+      "difficulty": "medium"
+    },
+    {
+      "id": "general_knowledge_15",
+      "prompt": "What name represents the letter \"M\" in the NATO phonetic alphabet?",
+      "options": [
+        "What is Max?",
+        "What is Matthew?",
+        "What is Mark?",
+        "What is Mike?"
+      ],
+      "correctOptionIndex": 3,
+      "pointValue": 400,
+      "difficulty": "medium"
+    },
+    {
+      "id": "general_knowledge_16",
+      "prompt": "After how many years would you celebrate your crystal anniversary?",
+      "options": [
+        "What is 25?",
+        "What is 10?",
+        "What is 20?",
+        "What is 15?"
+      ],
+      "correctOptionIndex": 3,
+      "pointValue": 400,
+      "difficulty": "medium"
+    },
+    {
+      "id": "general_knowledge_17",
+      "prompt": "In the MMO RPG \"Realm of the Mad God\", what dungeon is widely considered to be the most difficult?",
+      "options": [
+        "What is the Shatter's?",
+        "What is the Puppet Master's Theater?",
+        "What is Snake Pit?",
+        "What is the Tomb of the Acient's?"
+      ],
+      "correctOptionIndex": 0,
+      "pointValue": 500,
+      "difficulty": "hard"
+    },
+    {
+      "id": "general_knowledge_18",
+      "prompt": "In \"Resident Evil 3\", how many inventory slots does Jill have at the start of the game?",
+      "options": [
+        "Who is 8?",
+        "Who is 10?",
+        "Who is 6?",
+        "Who is 12?"
+      ],
+      "correctOptionIndex": 0,
+      "pointValue": 500,
+      "difficulty": "hard"
+    },
+    {
+      "id": "general_knowledge_19",
+      "prompt": "What is the longest bridge in the world?",
+      "options": [
+        "What is Sultan Abdul Halim Muadzam Shah Bridge, Malaysia?",
+        "What is Danyang–Kunshan Grand Bridge, China?",
+        "What is Lake Pontchartrain Causeway, United States?",
+        "What is King Fahd Causeway Bridge I, Saudi Arabia?"
+      ],
+      "correctOptionIndex": 1,
+      "pointValue": 500,
+      "difficulty": "hard"
+    },
+    {
+      "id": "general_knowledge_20",
+      "prompt": "Nephelococcygia is the practice of doing what?",
+      "options": [
+        "What is Breaking glass with your voice?",
+        "What is Finding shapes in clouds?",
+        "What is Swimming in freezing water?",
+        "What is Sleeping with your eyes open?"
+      ],
+      "correctOptionIndex": 1,
+      "pointValue": 500,
+      "difficulty": "hard"
+    }
+  ]
+}

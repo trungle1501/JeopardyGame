@@ -1,0 +1,17 @@
+# Visual Studio / .NET build artifacts
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.cache
+*.log
+TestResults/
+coverage/
+
+# Runtime user saves (keep directory placeholder)
+data/saves/*.json
+
+# OS files
+Thumbs.db
+.DS_Store

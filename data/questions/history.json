@@ -1,0 +1,267 @@
+{
+  "categoryId": "history",
+  "categoryName": "World History",
+  "source": "Open Trivia Database (opentdb.com)",
+  "questions": [
+    {
+      "id": "history_01",
+      "prompt": "The collapse of the Soviet Union took place in which year?",
+      "options": [
+        "What is 1991?",
+        "What is 1990?",
+        "What is 1891?",
+        "What is 1992?"
+      ],
+      "correctOptionIndex": 0,
+      "pointValue": 100,
+      "difficulty": "easy"
+    },
+    {
+      "id": "history_02",
+      "prompt": "Who led the Communist Revolution of Russia?",
+      "options": [
+        "Who is Mikhail Gorbachev?",
+        "Who is Joseph Stalin?",
+        "Who is Vladimir Putin?",
+        "Who is Vladimir Lenin?"
+      ],
+      "correctOptionIndex": 3,
+      "pointValue": 100,
+      "difficulty": "easy"
+    },
+    {
+      "id": "history_03",
+      "prompt": "The Korean War started in what year?",
+      "options": [
+        "What is 1960?",
+        "What is 1945?",
+        "What is 1950?",
+        "What is 1912?"
+      ],
+      "correctOptionIndex": 2,
+      "pointValue": 100,
+      "difficulty": "medium"
+    },
+    {
+      "id": "history_04",
+      "prompt": "Which of the following Assyrian kings did NOT rule during the Neo-Assyrian Empire?",
+      "options": [
+        "What is Esharhaddon?",
+        "What is Ashur-nasir-pal II?",
+        "What is Shalmaneser V?",
+        "What is Shamshi-Adad III?"
+      ],
+      "correctOptionIndex": 3,
+      "pointValue": 100,
+      "difficulty": "medium"
+    },
+    {
+      "id": "history_05",
+      "prompt": "After his loss at the Battle of Waterloo, Napoleon Bonaparte was exiled to which island?",
+      "options": [
+        "What is Canary?",
+        "What is St. Helena?",
+        "What is Elba?",
+        "What is Corsica?"
+      ],
+      "correctOptionIndex": 1,
+      "pointValue": 200,
+      "difficulty": "medium"
+    },
+    {
+      "id": "history_06",
+      "prompt": "Who was the leader of Sweden in the Great Northern War?",
+      "options": [
+        "Who is Per Albin Hansson?",
+        "Who is Peter the Great?",
+        "Who is Gustavus Adolphus?",
+        "Who is Charles XII?"
+      ],
+      "correctOptionIndex": 3,
+      "pointValue": 200,
+      "difficulty": "medium"
+    },
+    {
+      "id": "history_07",
+      "prompt": "In what year was the last natural case of smallpox documented?",
+      "options": [
+        "What is 1982?",
+        "What is 1977?",
+        "What is 1990?",
+        "What is 1980?"
+      ],
+      "correctOptionIndex": 1,
+      "pointValue": 200,
+      "difficulty": "medium"
+    },
+    {
+      "id": "history_08",
+      "prompt": "Who was the only US President to be elected four times?",
+      "options": [
+        "Who is Franklin Roosevelt?",
+        "Who is George Washington?",
+        "Who is Theodore Roosevelt?",
+        "Who is Abraham Lincoln?"
+      ],
+      "correctOptionIndex": 0,
+      "pointValue": 200,
+      "difficulty": "medium"
+    },
+    {
+      "id": "history_09",
+      "prompt": "What Russian automatic gas-operated assault rifle was developed in the Soviet Union in 1947, and is still popularly used today?",
+      "options": [
+        "What is MG 42?",
+        "What is RPK?",
+        "What is AK-47?",
+        "What is M16?"
+      ],
+      "correctOptionIndex": 2,
+      "pointValue": 300,
+      "difficulty": "medium"
+    },
+    {
+      "id": "history_10",
+      "prompt": "When was the People's Republic of China founded?",
+      "options": [
+        "What is May 7, 1945?",
+        "What is December 6, 1950?",
+        "What is April 3, 1947?",
+        "What is October 1, 1949?"
+      ],
+      "correctOptionIndex": 3,
+      "pointValue": 300,
+      "difficulty": "medium"
+    },
+    {
+      "id": "history_11",
+      "prompt": "In 1845, a series of wars named after which indigenous people began in New Zealand?",
+      "options": [
+        "What is Polynesians?",
+        "What is Māori?",
+        "What is Aborigines?",
+        "What is Papuans?"
+      ],
+      "correctOptionIndex": 1,
+      "pointValue": 300,
+      "difficulty": "medium"
+    },
+    {
+      "id": "history_12",
+      "prompt": "When was the United States National Security Agency established?",
+      "options": [
+        "What is November 25, 2002?",
+        "What is July 1, 1973?",
+        "What is November 4, 1952?",
+        "What is July 26, 1908?"
+      ],
+      "correctOptionIndex": 2,
+      "pointValue": 300,
+      "difficulty": "medium"
+    },
+    {
+      "id": "history_13",
+      "prompt": "What was Genghis Khan's real name?",
+      "options": [
+        "What is Temüjin?",
+        "What is Ögedei?",
+        "What is Möngke?",
+        "What is Temür?"
+      ],
+      "correctOptionIndex": 0,
+      "pointValue": 400,
+      "difficulty": "medium"
+    },
+    {
+      "id": "history_14",
+      "prompt": "In what year did William the Conqueror take control of England?",
+      "options": [
+        "What is 901?",
+        "What is 1205?",
+        "What is 1066?",
+        "What is 1123?"
+      ],
+      "correctOptionIndex": 2,
+      "pointValue": 400,
+      "difficulty": "medium"
+    },
+    {
+      "id": "history_15",
+      "prompt": "Which U.S. president took part in the Potsdam Conference, where the Allies reached a peace settlement with Germany?",
+      "options": [
+        "Who is Herbert Hoover?",
+        "Who is Franklin D. Roosevelt?",
+        "Who is Dwight D. Eisenhower?",
+        "Who is Harry S. Truman?"
+      ],
+      "correctOptionIndex": 3,
+      "pointValue": 400,
+      "difficulty": "medium"
+    },
+    {
+      "id": "history_16",
+      "prompt": "When did the British hand-over sovereignty of Hong Kong back to China?",
+      "options": [
+        "What is 1900?",
+        "What is 1841?",
+        "What is 1999?",
+        "What is 1997?"
+      ],
+      "correctOptionIndex": 3,
+      "pointValue": 400,
+      "difficulty": "medium"
+    },
+    {
+      "id": "history_17",
+      "prompt": "What age was King Henry V when he died?",
+      "options": [
+        "Who is 87?",
+        "Who is 73?",
+        "Who is 62?",
+        "Who is 35?"
+      ],
+      "correctOptionIndex": 3,
+      "pointValue": 500,
+      "difficulty": "hard"
+    },
+    {
+      "id": "history_18",
+      "prompt": "The main objective of the German operation \"Case Blue\" during World War II was originally to capture what?",
+      "options": [
+        "What is Caucasus?",
+        "What is Stalingrad?",
+        "What is Crimea?",
+        "What is Voronezh?"
+      ],
+      "correctOptionIndex": 0,
+      "pointValue": 500,
+      "difficulty": "hard"
+    },
+    {
+      "id": "history_19",
+      "prompt": "What was the real name of the Albanian national leader Skanderbeg?",
+      "options": [
+        "Who is Gjergj Kastrioti?",
+        "Who is Iskander Bejko?",
+        "Who is Mirash Krasniki?",
+        "Who is Diturak Zhulati?"
+      ],
+      "correctOptionIndex": 0,
+      "pointValue": 500,
+      "difficulty": "hard"
+    },
+    {
+      "id": "history_20",
+      "prompt": "When was the SS or Schutzstaffel established?",
+      "options": [
+        "What is April 4th, 1925?",
+        "What is September 1st, 1941?",
+        "What is March 8th, 1935?",
+        "What is February 21st, 1926?"
+      ],
+      "correctOptionIndex": 0,
+      "pointValue": 500,
+      "difficulty": "hard"
+    }
+  ]
+}

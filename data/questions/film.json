@@ -1,0 +1,267 @@
+{
+  "categoryId": "film",
+  "categoryName": "Movies & Film",
+  "source": "Open Trivia Database (opentdb.com)",
+  "questions": [
+    {
+      "id": "film_01",
+      "prompt": "What is the name of the fictional retro-mod band starring Austin Powers as the lead vocalist?",
+      "options": [
+        "What is Cough Fi?",
+        "What is Spear Mint?",
+        "What is Mister E?",
+        "What is Ming Tea?"
+      ],
+      "correctOptionIndex": 3,
+      "pointValue": 100,
+      "difficulty": "easy"
+    },
+    {
+      "id": "film_02",
+      "prompt": "In the movie \"Spaceballs\", what are the Spaceballs attempting to steal from Planet Druidia?",
+      "options": [
+        "What is Princess Lonestar?",
+        "What is the Schwartz?",
+        "What is Meatballs?",
+        "What is Air?"
+      ],
+      "correctOptionIndex": 3,
+      "pointValue": 100,
+      "difficulty": "easy"
+    },
+    {
+      "id": "film_03",
+      "prompt": "Which of the following movies was not based on a novel by Stephen King?",
+      "options": [
+        "What is the Green Mile?",
+        "What is the Thing?",
+        "What is Misery?",
+        "What is Carrie?"
+      ],
+      "correctOptionIndex": 1,
+      "pointValue": 100,
+      "difficulty": "easy"
+    },
+    {
+      "id": "film_04",
+      "prompt": "Who directed the 2017 movie \"The Shape of Water\"?",
+      "options": [
+        "Who is Guillermo del Toro?",
+        "Who is Steven Spielberg?",
+        "Who is James Cameron?",
+        "Who is Martin Scorsese?"
+      ],
+      "correctOptionIndex": 0,
+      "pointValue": 100,
+      "difficulty": "easy"
+    },
+    {
+      "id": "film_05",
+      "prompt": "Who directed the 2015 movie \"The Revenant\"?",
+      "options": [
+        "Who is Wes Anderson?",
+        "Who is Alejandro G. Iñárritu?",
+        "Who is David Fincher?",
+        "Who is Christopher Nolan?"
+      ],
+      "correctOptionIndex": 1,
+      "pointValue": 200,
+      "difficulty": "easy"
+    },
+    {
+      "id": "film_06",
+      "prompt": "In the movie \"Cast Away\" the main protagonist's best friend while on the island is named",
+      "options": [
+        "Who is Jackson?",
+        "Who is Carson?",
+        "Who is Willy?",
+        "Who is Wilson?"
+      ],
+      "correctOptionIndex": 3,
+      "pointValue": 200,
+      "difficulty": "easy"
+    },
+    {
+      "id": "film_07",
+      "prompt": "What historical time period was the center of the Assassin’s Creed movie (2016)?",
+      "options": [
+        "What is Victorian England?",
+        "What is French Revolution?",
+        "What is Spanish Inquisition?",
+        "What is Colonial America?"
+      ],
+      "correctOptionIndex": 2,
+      "pointValue": 200,
+      "difficulty": "easy"
+    },
+    {
+      "id": "film_08",
+      "prompt": "The 2002 film \"28 Days Later\" is mainly set in which European country?",
+      "options": [
+        "What is Italy?",
+        "What is France?",
+        "What is Germany?",
+        "What is United Kingdom?"
+      ],
+      "correctOptionIndex": 3,
+      "pointValue": 200,
+      "difficulty": "easy"
+    },
+    {
+      "id": "film_09",
+      "prompt": "Who is the director of the 1991 film \"Silence of the Lambs\"?",
+      "options": [
+        "Who is Jonathan Demme?",
+        "Who is Michael Bay?",
+        "Who is Frank Darabont?",
+        "Who is Stanley Kubrick?"
+      ],
+      "correctOptionIndex": 0,
+      "pointValue": 300,
+      "difficulty": "medium"
+    },
+    {
+      "id": "film_10",
+      "prompt": "In the movie \"Back to the Future,\" what speed does Doc Brown's DeLorean need to reach in order to travel through time?",
+      "options": [
+        "What is 70 mph?",
+        "What is 77 mph?",
+        "What is 88 mph?",
+        "What is 100 mph?"
+      ],
+      "correctOptionIndex": 2,
+      "pointValue": 300,
+      "difficulty": "medium"
+    },
+    {
+      "id": "film_11",
+      "prompt": "Which actor and martial artist starred as Colonel Guile in the 1994 action film adaptation of Street Fighter?",
+      "options": [
+        "Who is Chuck Norris?",
+        "Who is Steven Seagal?",
+        "Who is Jean-Claude Van Damme?",
+        "Who is Scott Adkins?"
+      ],
+      "correctOptionIndex": 2,
+      "pointValue": 300,
+      "difficulty": "medium"
+    },
+    {
+      "id": "film_12",
+      "prompt": "Which 1958 movie starred Kirk Douglas and Tony Curtis as half-brothers Einar and Eric?",
+      "options": [
+        "Who are the Long Ships?",
+        "Who is Prince Valiant?",
+        "Who is Spartacus?",
+        "Who are the Vikings?"
+      ],
+      "correctOptionIndex": 3,
+      "pointValue": 300,
+      "difficulty": "medium"
+    },
+    {
+      "id": "film_13",
+      "prompt": "Who performed the opening theme song for the James Bond 007 movie \"Goldfinger\"?",
+      "options": [
+        "Who is John Barry?",
+        "Who is Shirley Basey?",
+        "Who is Tom Jones?",
+        "Who is Sheena Easton?"
+      ],
+      "correctOptionIndex": 1,
+      "pointValue": 400,
+      "difficulty": "medium"
+    },
+    {
+      "id": "film_14",
+      "prompt": "What was another suggested name for, the 1985 film, Back to the Future?",
+      "options": [
+        "What is Spaceman From Pluto?",
+        "What is Hill Valley Time Travelers?",
+        "What is the Lucky Man?",
+        "What is the Time Travelers?"
+      ],
+      "correctOptionIndex": 0,
+      "pointValue": 400,
+      "difficulty": "medium"
+    },
+    {
+      "id": "film_15",
+      "prompt": "Which star actor was in \"Top Gun\", \"Jerry Maguire\" and \"Born on the Fourth of July\"?",
+      "options": [
+        "Who is Kelly McGillis?",
+        "Who is Tom Cruise?",
+        "Who is John Travolta?",
+        "Who is George Clooney?"
+      ],
+      "correctOptionIndex": 1,
+      "pointValue": 400,
+      "difficulty": "medium"
+    },
+    {
+      "id": "film_16",
+      "prompt": "Which movie did NOT feature the late actor John Candy?",
+      "options": [
+        "What is Little Shop Of Horrors?",
+        "What is Planes Trains and Automobiles?",
+        "What is Ghostbusters?",
+        "What is Home Alone?"
+      ],
+      "correctOptionIndex": 2,
+      "pointValue": 400,
+      "difficulty": "hard"
+    },
+    {
+      "id": "film_17",
+      "prompt": "What is the name of the supercomputer located in the control room in \"Jurassic Park\" (1993)?",
+      "options": [
+        "Where is IBM Blue Gene/Q?",
+        "Where is Thinking Machines CM-5?",
+        "Where is Cray XK7?",
+        "Where is Cray X-MP?"
+      ],
+      "correctOptionIndex": 1,
+      "pointValue": 500,
+      "difficulty": "hard"
+    },
+    {
+      "id": "film_18",
+      "prompt": "In the 1974 Christmas flick \"The Year Without a Santa Claus,\" what are the names of the two elves who help Mrs. Claus save Christmas?",
+      "options": [
+        "Who are Snowflake & Icicle?",
+        "Who are Holly & Jolly?",
+        "Who are Buddy & Bobby?",
+        "Who are Jingle & Jangle?"
+      ],
+      "correctOptionIndex": 3,
+      "pointValue": 500,
+      "difficulty": "hard"
+    },
+    {
+      "id": "film_19",
+      "prompt": "Which actress portrayed Dr. Grace Augustine in the James Cameron movie \"Avatar\"?",
+      "options": [
+        "Who is Melissa Beckett?",
+        "Who is Sigourney Weaver?",
+        "Who is Jessica Chastain?",
+        "Who is Alyssa Monroe?"
+      ],
+      "correctOptionIndex": 1,
+      "pointValue": 500,
+      "difficulty": "hard"
+    },
+    {
+      "id": "film_20",
+      "prompt": "In what Disney movie can you spot the character \"Pac-Man\" in if you look closely enough in some scenes?",
+      "options": [
+        "Who is Big Hero 6?",
+        "Who is Fantasia?",
+        "Who is Monsters, Inc?",
+        "Who is Tron?"
+      ],
+      "correctOptionIndex": 3,
+      "pointValue": 500,
+      "difficulty": "hard"
+    }
+  ]
+}

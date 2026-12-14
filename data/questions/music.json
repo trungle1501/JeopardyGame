@@ -1,0 +1,267 @@
+{
+  "categoryId": "music",
+  "categoryName": "Music & Pop",
+  "source": "Open Trivia Database (opentdb.com)",
+  "questions": [
+    {
+      "id": "music_01",
+      "prompt": "What was the best selling album of 2015?",
+      "options": [
+        "What is Taylor Swift, 1989?",
+        "What is Justin Bieber, Purpose?",
+        "What is Adele, 25?",
+        "What is Fetty Wap, Fetty Wap?"
+      ],
+      "correctOptionIndex": 2,
+      "pointValue": 100,
+      "difficulty": "easy"
+    },
+    {
+      "id": "music_02",
+      "prompt": "\"The Singing Cowboy\" Gene Autry is credited with the first recording for all but which classic Christmas jingle?",
+      "options": [
+        "What is Here Comes Santa Claus?",
+        "What is White Christmas?",
+        "What is Frosty the Snowman?",
+        "What is Rudolph the Red-Nosed Reindeer?"
+      ],
+      "correctOptionIndex": 1,
+      "pointValue": 100,
+      "difficulty": "easy"
+    },
+    {
+      "id": "music_03",
+      "prompt": "Which song on Daft Punk's \"Random Access Memories\" features Pharrell Williams?",
+      "options": [
+        "What is the Game of Love?",
+        "What is Doin' It Right?",
+        "What is Instant Crush?",
+        "What is Get Lucky?"
+      ],
+      "correctOptionIndex": 3,
+      "pointValue": 100,
+      "difficulty": "easy"
+    },
+    {
+      "id": "music_04",
+      "prompt": "Which band had hits in 1975 with the songs, 'One Of These Nights' & 'Lyin Eyes'?",
+      "options": [
+        "Who is Fools Gold?",
+        "Who are the Eagles?",
+        "Who are the Doobie Brothers?",
+        "Who is Fleetwood Mac?"
+      ],
+      "correctOptionIndex": 1,
+      "pointValue": 100,
+      "difficulty": "medium"
+    },
+    {
+      "id": "music_05",
+      "prompt": "Which of the following music bands is not from Finland?",
+      "options": [
+        "What is Apocalyptica?",
+        "What is Waltari?",
+        "What is Lordi?",
+        "What is Sabaton?"
+      ],
+      "correctOptionIndex": 3,
+      "pointValue": 200,
+      "difficulty": "medium"
+    },
+    {
+      "id": "music_06",
+      "prompt": "What was Bon Iver's debut album released in 2007?",
+      "options": [
+        "What is Bon Iver, Bon Iver?",
+        "What is Blood Bank EP?",
+        "What is 22, A Million?",
+        "What is For Emma, Forever Ago?"
+      ],
+      "correctOptionIndex": 3,
+      "pointValue": 200,
+      "difficulty": "medium"
+    },
+    {
+      "id": "music_07",
+      "prompt": "Which artist curated the official soundtrack for \"The Hunger Games: Mockingjay - Part 1\"?",
+      "options": [
+        "Who is Lorde?",
+        "Who is Tove Lo?",
+        "Who is Kanye West?",
+        "Who is Charli XCX?"
+      ],
+      "correctOptionIndex": 0,
+      "pointValue": 200,
+      "difficulty": "medium"
+    },
+    {
+      "id": "music_08",
+      "prompt": "In what year was the smash hit song \"Scatman's World\" released?",
+      "options": [
+        "What is 1996?",
+        "What is 1995?",
+        "What is 1993?",
+        "What is 1994?"
+      ],
+      "correctOptionIndex": 1,
+      "pointValue": 200,
+      "difficulty": "medium"
+    },
+    {
+      "id": "music_09",
+      "prompt": "In August 1964, who introduced the Beatles to cannabis?",
+      "options": [
+        "Who is Jim Morrison?",
+        "Who is Brian Epstein?",
+        "Who is Jerry Garcia?",
+        "Who is Bob Dylan?"
+      ],
+      "correctOptionIndex": 3,
+      "pointValue": 300,
+      "difficulty": "medium"
+    },
+    {
+      "id": "music_10",
+      "prompt": "The song \"Feel Good Inc.\" by British band Gorillaz features which hip hop group?",
+      "options": [
+        "Who is Cypress Hill?",
+        "Who is Public Enemy?",
+        "Who is De La Soul?",
+        "Who is OutKast?"
+      ],
+      "correctOptionIndex": 2,
+      "pointValue": 300,
+      "difficulty": "medium"
+    },
+    {
+      "id": "music_11",
+      "prompt": "The 2023 Beatles song \"Now and Then\" originated from an unfinished demo recorded by which Beatle?",
+      "options": [
+        "What is John Lennon?",
+        "What is Paul McCartney?",
+        "What is Ringo Starr?",
+        "What is George Harrison?"
+      ],
+      "correctOptionIndex": 0,
+      "pointValue": 300,
+      "difficulty": "medium"
+    },
+    {
+      "id": "music_12",
+      "prompt": "What animal is featured on the cover of English electronic music group The Prodigy's album, \"The Fat of the Land\"?",
+      "options": [
+        "What is Fox?",
+        "What is Tiger?",
+        "What is Elephant?",
+        "What is Crab?"
+      ],
+      "correctOptionIndex": 3,
+      "pointValue": 300,
+      "difficulty": "medium"
+    },
+    {
+      "id": "music_13",
+      "prompt": "How many semitones are in an octave?",
+      "options": [
+        "What is 7?",
+        "What is 14?",
+        "What is 11?",
+        "What is 12?"
+      ],
+      "correctOptionIndex": 3,
+      "pointValue": 400,
+      "difficulty": "medium"
+    },
+    {
+      "id": "music_14",
+      "prompt": "What was Radiohead's first album?",
+      "options": [
+        "What is Pablo Honey?",
+        "What is a Moon Shaped Pool?",
+        "What is Kid A?",
+        "What is the Bends?"
+      ],
+      "correctOptionIndex": 0,
+      "pointValue": 400,
+      "difficulty": "medium"
+    },
+    {
+      "id": "music_15",
+      "prompt": "What are the first few words in the lyrics of A-Ha's 'Take On Me'?",
+      "options": [
+        "What is We're dreaming today?",
+        "What is We're blocking the way?",
+        "What is We're finding a way?",
+        "What is We're talking away?"
+      ],
+      "correctOptionIndex": 3,
+      "pointValue": 400,
+      "difficulty": "medium"
+    },
+    {
+      "id": "music_16",
+      "prompt": "Which song by Swedish electronic musician Avicii samples the song \"Something's Got A Hold On Me\" by Etta James?",
+      "options": [
+        "What is Seek Bromance?",
+        "What is Levels?",
+        "What is Silhouettes?",
+        "What is Fade Into Darkness?"
+      ],
+      "correctOptionIndex": 1,
+      "pointValue": 400,
+      "difficulty": "medium"
+    },
+    {
+      "id": "music_17",
+      "prompt": "Which of these is Daft Punk's debut single?",
+      "options": [
+        "What is Around the World?",
+        "What is Discovery?",
+        "What is the New Wave?",
+        "What is Da Funk?"
+      ],
+      "correctOptionIndex": 2,
+      "pointValue": 500,
+      "difficulty": "hard"
+    },
+    {
+      "id": "music_18",
+      "prompt": "Which British band won the first edition of the Brit Awards in 1977?",
+      "options": [
+        "Who are the Beatles?",
+        "Who is the Who?",
+        "Who is Pink Floyd?",
+        "Who are the Rolling Stones?"
+      ],
+      "correctOptionIndex": 0,
+      "pointValue": 500,
+      "difficulty": "hard"
+    },
+    {
+      "id": "music_19",
+      "prompt": "Pete Townshend collaborated with which famous guitarist for an event at Brixton Academy in 1985?",
+      "options": [
+        "What is Eric Clapton?",
+        "What is David Gilmour?",
+        "What is Jimmy Page?",
+        "What is Mark Knopfler?"
+      ],
+      "correctOptionIndex": 1,
+      "pointValue": 500,
+      "difficulty": "hard"
+    },
+    {
+      "id": "music_20",
+      "prompt": "What is the stage name of New Zealand singer Phillipa \"Pip\" Brown?",
+      "options": [
+        "Who is Lorde?",
+        "Who is Anika Moa?",
+        "Who is Ladyhawke?",
+        "Who is Kesha?"
+      ],
+      "correctOptionIndex": 2,
+      "pointValue": 500,
+      "difficulty": "hard"
+    }
+  ]
+}

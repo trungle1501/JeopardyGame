@@ -1,0 +1,33 @@
+{
+  "version": "1.0",
+  "boardColumns": 5,
+  "boardRows": 5,
+  "pointValues": [100, 200, 300, 400, 500],
+  "deductOnWrongAnswer": true,
+  "maxBonusOrPenalty": 300,
+  "minBonusOrPenalty": 100,
+  "reattemptScoreGapThreshold": 200,
+  "maxSaveSlots": 2,
+  "maxHighScores": 3,
+  "bgmLoopDelaySeconds": 3,
+  "defaultAudioVolume": 50,
+  "botAccuracy": {
+    "Easy": 0.60,
+    "Medium": 0.70,
+    "Hard": 0.90
+  },
+  "chaosModeSpecialTileCounts": {
+    "DoubleScore": 2,
+    "HalveScore": 2,
+    "LoseTurn": 2,
+    "BonusOrPenalty": 3,
+    "DeathQuestion": 1
+  },
+  "classicModeSpecialTileCounts": {
+    "DoubleScore": 1,
+    "HalveScore": 0,
+    "LoseTurn": 0,
+    "BonusOrPenalty": 0,
+    "DeathQuestion": 0
+  }
+}

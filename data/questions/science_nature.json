@@ -1,0 +1,267 @@
+{
+  "categoryId": "science_nature",
+  "categoryName": "Science & Nature",
+  "source": "Open Trivia Database (opentdb.com)",
+  "questions": [
+    {
+      "id": "science_nature_01",
+      "prompt": "What is the standard SI unit for time?",
+      "options": [
+        "What is Second?",
+        "What is Day?",
+        "What is Minute?",
+        "What is Hour?"
+      ],
+      "correctOptionIndex": 0,
+      "pointValue": 100,
+      "difficulty": "easy"
+    },
+    {
+      "id": "science_nature_02",
+      "prompt": "What is the standard atomic weight of a Plutonium nucleus?",
+      "options": [
+        "What is 94?",
+        "What is 481?",
+        "What is 244?",
+        "What is 128?"
+      ],
+      "correctOptionIndex": 2,
+      "pointValue": 100,
+      "difficulty": "easy"
+    },
+    {
+      "id": "science_nature_03",
+      "prompt": "Alzheimer's disease primarily affects which part of the human body?",
+      "options": [
+        "What is Heart?",
+        "What is Brain?",
+        "What is Skin?",
+        "What is Lungs?"
+      ],
+      "correctOptionIndex": 1,
+      "pointValue": 100,
+      "difficulty": "easy"
+    },
+    {
+      "id": "science_nature_04",
+      "prompt": "The humerus, paired radius, and ulna come together to form what joint?",
+      "options": [
+        "What is Sholder?",
+        "What is Knee?",
+        "What is Ankle?",
+        "What is Elbow?"
+      ],
+      "correctOptionIndex": 3,
+      "pointValue": 100,
+      "difficulty": "medium"
+    },
+    {
+      "id": "science_nature_05",
+      "prompt": "What does the yellow diamond on the NFPA 704 fire diamond represent?",
+      "options": [
+        "What is Flammability?",
+        "What is Reactivity?",
+        "What is Radioactivity?",
+        "What is Health?"
+      ],
+      "correctOptionIndex": 1,
+      "pointValue": 200,
+      "difficulty": "medium"
+    },
+    {
+      "id": "science_nature_06",
+      "prompt": "What part of the body produces insulin?",
+      "options": [
+        "What is Kidney?",
+        "What is Stomach?",
+        "What is Pancreas?",
+        "What is Liver?"
+      ],
+      "correctOptionIndex": 2,
+      "pointValue": 200,
+      "difficulty": "medium"
+    },
+    {
+      "id": "science_nature_07",
+      "prompt": "What was the first living creature in space?",
+      "options": [
+        "What is Fruit Flies?",
+        "What is Monkey?",
+        "What is Mouse?",
+        "What is Dog?"
+      ],
+      "correctOptionIndex": 0,
+      "pointValue": 200,
+      "difficulty": "medium"
+    },
+    {
+      "id": "science_nature_08",
+      "prompt": "What is the lowest layer of the Earth's atmosphere named?",
+      "options": [
+        "What is Mesosphere?",
+        "What is Troposphere?",
+        "What is Stratosphere?",
+        "What is Thermosphere?"
+      ],
+      "correctOptionIndex": 1,
+      "pointValue": 200,
+      "difficulty": "medium"
+    },
+    {
+      "id": "science_nature_09",
+      "prompt": "What is the chemical formula for ammonia?",
+      "options": [
+        "What is NH3?",
+        "What is NO3?",
+        "What is CH4?",
+        "What is CO2?"
+      ],
+      "correctOptionIndex": 0,
+      "pointValue": 300,
+      "difficulty": "medium"
+    },
+    {
+      "id": "science_nature_10",
+      "prompt": "Which chemical element was originally known as Alabamine?",
+      "options": [
+        "What is Antimony?",
+        "What is Selenium?",
+        "What is Astatine?",
+        "What is Molybdenum?"
+      ],
+      "correctOptionIndex": 2,
+      "pointValue": 300,
+      "difficulty": "medium"
+    },
+    {
+      "id": "science_nature_11",
+      "prompt": "How many officially recognized dwarf planets in the solar system are named after Polynesian deities?",
+      "options": [
+        "What is 5?",
+        "What is 1?",
+        "What is 2?",
+        "What is 0?"
+      ],
+      "correctOptionIndex": 2,
+      "pointValue": 300,
+      "difficulty": "medium"
+    },
+    {
+      "id": "science_nature_12",
+      "prompt": "How many degrees Fahrenheit is 100 degrees Celsius?",
+      "options": [
+        "What is 451?",
+        "What is 100?",
+        "What is 212?",
+        "What is 326?"
+      ],
+      "correctOptionIndex": 2,
+      "pointValue": 300,
+      "difficulty": "medium"
+    },
+    {
+      "id": "science_nature_13",
+      "prompt": "When the Falcon Heavy was launched on it's test flight, what was the only part of the operation that failed?",
+      "options": [
+        "What is Ignition and Liftoff?",
+        "What is Deployment of Starman?",
+        "What is Center Core Landing?",
+        "What is Side Booster Landing?"
+      ],
+      "correctOptionIndex": 2,
+      "pointValue": 400,
+      "difficulty": "medium"
+    },
+    {
+      "id": "science_nature_14",
+      "prompt": "Which color cannot be produced in Roses, even through genetic alteration?",
+      "options": [
+        "What is Blue?",
+        "What is Brown?",
+        "What is Black?",
+        "What is Orange?"
+      ],
+      "correctOptionIndex": 0,
+      "pointValue": 400,
+      "difficulty": "medium"
+    },
+    {
+      "id": "science_nature_15",
+      "prompt": "What element on the periodic table has 92 electrons?",
+      "options": [
+        "What is Hydrogen?",
+        "What is Iron?",
+        "What is Sulfur?",
+        "What is Uranium?"
+      ],
+      "correctOptionIndex": 3,
+      "pointValue": 400,
+      "difficulty": "hard"
+    },
+    {
+      "id": "science_nature_16",
+      "prompt": "An organic compound is considered an alcohol if it has what functional group?",
+      "options": [
+        "What is Carbonyl?",
+        "What is Alkyl?",
+        "What is Hydroxyl?",
+        "What is Aldehyde?"
+      ],
+      "correctOptionIndex": 2,
+      "pointValue": 400,
+      "difficulty": "hard"
+    },
+    {
+      "id": "science_nature_17",
+      "prompt": "Which Landsat Satellite failed to reach orbit?",
+      "options": [
+        "What is Landsat 3?",
+        "What is Landsat 6?",
+        "What is Landsat 5?",
+        "What is Landsat 4?"
+      ],
+      "correctOptionIndex": 1,
+      "pointValue": 500,
+      "difficulty": "hard"
+    },
+    {
+      "id": "science_nature_18",
+      "prompt": "What is the name for the auditory illusion of a note that seems to be rising infinitely?",
+      "options": [
+        "What is Fransen Effect?",
+        "What is McGurck Effect?",
+        "What is Shepard Tone?",
+        "What is Glissandro Illusion?"
+      ],
+      "correctOptionIndex": 2,
+      "pointValue": 500,
+      "difficulty": "hard"
+    },
+    {
+      "id": "science_nature_19",
+      "prompt": "Which country first successfully farm-hatched and raised bluefin tuna in 1979?",
+      "options": [
+        "What is Philippines?",
+        "What is Japan?",
+        "What is USA?",
+        "What is France?"
+      ],
+      "correctOptionIndex": 1,
+      "pointValue": 500,
+      "difficulty": "hard"
+    },
+    {
+      "id": "science_nature_20",
+      "prompt": "What does the scientific name of the Cambrian-Period sea creature Anomalocaris mean?",
+      "options": [
+        "What is Strange Crab?",
+        "What is Deformed Fish?",
+        "What is Abnormal Shrimp?",
+        "What is Anomalous Clam?"
+      ],
+      "correctOptionIndex": 2,
+      "pointValue": 500,
+      "difficulty": "hard"
+    }
+  ]
+}

@@ -1,0 +1,267 @@
+{
+  "categoryId": "geography",
+  "categoryName": "World Geography",
+  "source": "Open Trivia Database (opentdb.com)",
+  "questions": [
+    {
+      "id": "geography_01",
+      "prompt": "Which of the following former Yugoslavian states is landlocked?",
+      "options": [
+        "What is Bosnia and Herzegovina?",
+        "What is Serbia?",
+        "What is Montenegro?",
+        "What is Croatia?"
+      ],
+      "correctOptionIndex": 1,
+      "pointValue": 100,
+      "difficulty": "easy"
+    },
+    {
+      "id": "geography_02",
+      "prompt": "What is the nickname for the US state Delaware?",
+      "options": [
+        "What is the First State?",
+        "What is the Second State?",
+        "What is the Fiftieth State?",
+        "What is the Sixteenth State?"
+      ],
+      "correctOptionIndex": 0,
+      "pointValue": 100,
+      "difficulty": "easy"
+    },
+    {
+      "id": "geography_03",
+      "prompt": "What is Canada's smallest province?",
+      "options": [
+        "What is New Brunswick?",
+        "What is Yukon?",
+        "What is Prince Edward Island?",
+        "What is Nova Scotia?"
+      ],
+      "correctOptionIndex": 2,
+      "pointValue": 100,
+      "difficulty": "easy"
+    },
+    {
+      "id": "geography_04",
+      "prompt": "What is Russia's second-largest city?",
+      "options": [
+        "What is Minsk?",
+        "What is Vladivostok?",
+        "What is Nizhny Novgorod?",
+        "What is Saint Petersburg?"
+      ],
+      "correctOptionIndex": 3,
+      "pointValue": 100,
+      "difficulty": "easy"
+    },
+    {
+      "id": "geography_05",
+      "prompt": "Greenland is a part of which kingdom?",
+      "options": [
+        "What is Norway?",
+        "What is Sweden?",
+        "What is United Kingdom?",
+        "What is Denmark?"
+      ],
+      "correctOptionIndex": 3,
+      "pointValue": 200,
+      "difficulty": "easy"
+    },
+    {
+      "id": "geography_06",
+      "prompt": "Which of these African countries list \"Spanish\" as an official language?",
+      "options": [
+        "What is Angola?",
+        "What is Guinea?",
+        "What is Equatorial Guinea?",
+        "What is Cameroon?"
+      ],
+      "correctOptionIndex": 2,
+      "pointValue": 200,
+      "difficulty": "easy"
+    },
+    {
+      "id": "geography_07",
+      "prompt": "The Pyrenees mountains are located on the border of which two countries?",
+      "options": [
+        "What are France and Spain?",
+        "What are Norway and Sweden?",
+        "What are Italy and Switzerland?",
+        "What are Russia and Ukraine?"
+      ],
+      "correctOptionIndex": 0,
+      "pointValue": 200,
+      "difficulty": "medium"
+    },
+    {
+      "id": "geography_08",
+      "prompt": "How many rivers are in Saudi Arabia?",
+      "options": [
+        "What is 3?",
+        "What is 1?",
+        "What is 0?",
+        "What is 2?"
+      ],
+      "correctOptionIndex": 2,
+      "pointValue": 200,
+      "difficulty": "medium"
+    },
+    {
+      "id": "geography_09",
+      "prompt": "What is the capital city of New Zealand?",
+      "options": [
+        "What is Auckland?",
+        "What is Melbourne?",
+        "What is Wellington?",
+        "What is Christchurch?"
+      ],
+      "correctOptionIndex": 2,
+      "pointValue": 300,
+      "difficulty": "medium"
+    },
+    {
+      "id": "geography_10",
+      "prompt": "Which of these countries is not a United Nations member state?",
+      "options": [
+        "What is Niue?",
+        "What is South Sudan?",
+        "What is Montenegro?",
+        "What is Tuvalu?"
+      ],
+      "correctOptionIndex": 0,
+      "pointValue": 300,
+      "difficulty": "medium"
+    },
+    {
+      "id": "geography_11",
+      "prompt": "What was the most populous city in the Americas in 2015?",
+      "options": [
+        "What is New York?",
+        "What is Mexico City?",
+        "What is São Paulo?",
+        "What is Los Angeles?"
+      ],
+      "correctOptionIndex": 2,
+      "pointValue": 300,
+      "difficulty": "medium"
+    },
+    {
+      "id": "geography_12",
+      "prompt": "What is the capital of Cyprus?",
+      "options": [
+        "What is Nicosia?",
+        "What is Larnaca?",
+        "What is Paphos?",
+        "What is Limassol?"
+      ],
+      "correctOptionIndex": 0,
+      "pointValue": 300,
+      "difficulty": "medium"
+    },
+    {
+      "id": "geography_13",
+      "prompt": "Montreal is in which Canadian province?",
+      "options": [
+        "What is Alberta?",
+        "What is Quebec?",
+        "What is Ontario?",
+        "What is Nova Scotia?"
+      ],
+      "correctOptionIndex": 1,
+      "pointValue": 400,
+      "difficulty": "medium"
+    },
+    {
+      "id": "geography_14",
+      "prompt": "Colchester Overpass, otherwise known as \"Bunny Man Bridge\", is located where?",
+      "options": [
+        "What is Fairfax County, Virginia?",
+        "What is Braxton County, Virgina?",
+        "What is Lemon Grove, California?",
+        "What is Medford, Oregon?"
+      ],
+      "correctOptionIndex": 0,
+      "pointValue": 400,
+      "difficulty": "medium"
+    },
+    {
+      "id": "geography_15",
+      "prompt": "What is the area of Vatican City?",
+      "options": [
+        "What is 12.00km^2?",
+        "What is 0.86km^2?",
+        "What is 0.10km^2?",
+        "What is 0.44km^2?"
+      ],
+      "correctOptionIndex": 3,
+      "pointValue": 400,
+      "difficulty": "hard"
+    },
+    {
+      "id": "geography_16",
+      "prompt": "Where is Timbuktu located?",
+      "options": [
+        "Where is Mali, Africa?",
+        "Where is Mauritania, Africa?",
+        "Where is Bangladesh, Asia?",
+        "Where is Azerbaijan, Asia?"
+      ],
+      "correctOptionIndex": 0,
+      "pointValue": 400,
+      "difficulty": "hard"
+    },
+    {
+      "id": "geography_17",
+      "prompt": "What is the capital of Burkina Faso?",
+      "options": [
+        "What is Yaoundé?",
+        "What is Abidjan?",
+        "What is Yamoussoukro?",
+        "What is Ouagadougou?"
+      ],
+      "correctOptionIndex": 3,
+      "pointValue": 500,
+      "difficulty": "hard"
+    },
+    {
+      "id": "geography_18",
+      "prompt": "Llanfair­pwllgwyngyll­gogery­chwyrn­drobwll­llan­tysilio­gogo­goch is located on which Welsh island?",
+      "options": [
+        "What is Caldey?",
+        "What is Bardsey?",
+        "What is Anglesey?",
+        "What is Barry?"
+      ],
+      "correctOptionIndex": 2,
+      "pointValue": 500,
+      "difficulty": "hard"
+    },
+    {
+      "id": "geography_19",
+      "prompt": "Which of these is NOT a city in India?",
+      "options": [
+        "What is Islamabad?",
+        "What is Ghaziabad?",
+        "What is Hyderabad?",
+        "What is Ahmedabad?"
+      ],
+      "correctOptionIndex": 0,
+      "pointValue": 500,
+      "difficulty": "hard"
+    },
+    {
+      "id": "geography_20",
+      "prompt": "Where is the fast food chain \"Panda Express\" headquartered?",
+      "options": [
+        "Where is Sacramento, California?",
+        "Where is San Diego, California?",
+        "Where is Fresno, California?",
+        "Where is Rosemead, California?"
+      ],
+      "correctOptionIndex": 3,
+      "pointValue": 500,
+      "difficulty": "hard"
+    }
+  ]
+}

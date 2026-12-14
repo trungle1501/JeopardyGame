@@ -1,0 +1,267 @@
+{
+  "categoryId": "computers",
+  "categoryName": "Computers & Tech",
+  "source": "Open Trivia Database (opentdb.com)",
+  "questions": [
+    {
+      "id": "computers_01",
+      "prompt": "Which computer language would you associate Django framework with?",
+      "options": [
+        "What is C#?",
+        "What is Python?",
+        "What is C++?",
+        "What is Java?"
+      ],
+      "correctOptionIndex": 1,
+      "pointValue": 100,
+      "difficulty": "easy"
+    },
+    {
+      "id": "computers_02",
+      "prompt": "In computing, what does LAN stand for?",
+      "options": [
+        "What is Local Area Network?",
+        "What is Long Antenna Node?",
+        "What is Land Address Navigation?",
+        "What is Light Access Node?"
+      ],
+      "correctOptionIndex": 0,
+      "pointValue": 100,
+      "difficulty": "easy"
+    },
+    {
+      "id": "computers_03",
+      "prompt": "On a standard American QWERTY keyboard, what symbol will you enter if you hold the shift key and press 1?",
+      "options": [
+        "What is Asterisk?",
+        "What is Exclamation Mark?",
+        "What is Percent Sign?",
+        "What is Dollar Sign?"
+      ],
+      "correctOptionIndex": 1,
+      "pointValue": 100,
+      "difficulty": "easy"
+    },
+    {
+      "id": "computers_04",
+      "prompt": "How many bits are commonly in a single byte?",
+      "options": [
+        "What is Eight bits?",
+        "What is Six bits?",
+        "What is Twelve bits?",
+        "What is Fifteen bits?"
+      ],
+      "correctOptionIndex": 0,
+      "pointValue": 100,
+      "difficulty": "easy"
+    },
+    {
+      "id": "computers_05",
+      "prompt": "Unix Time is defined as the number of seconds that have elapsed since when?",
+      "options": [
+        "What is Midnight on the creator of Unix's birthday?",
+        "What is Midnight, July 4, 1980?",
+        "What is Midnight, July 4, 1976?",
+        "What is Midnight, January 1, 1970?"
+      ],
+      "correctOptionIndex": 3,
+      "pointValue": 200,
+      "difficulty": "medium"
+    },
+    {
+      "id": "computers_06",
+      "prompt": "Moore's law originally stated that the number of transistors on a microprocessor chip would double every...",
+      "options": [
+        "What is Four Years?",
+        "What is Two Years?",
+        "What is Year?",
+        "What is Eight Years?"
+      ],
+      "correctOptionIndex": 2,
+      "pointValue": 200,
+      "difficulty": "medium"
+    },
+    {
+      "id": "computers_07",
+      "prompt": "Which of these is the name for the failed key escrow device introduced by the National Security Agency in 1993?",
+      "options": [
+        "What is Skipjack?",
+        "What is Clipper Chip?",
+        "What is Nautilus?",
+        "What is Enigma Machine?"
+      ],
+      "correctOptionIndex": 1,
+      "pointValue": 200,
+      "difficulty": "medium"
+    },
+    {
+      "id": "computers_08",
+      "prompt": "What does \"LCD\" stand for?",
+      "options": [
+        "What is Liquid Crystal Display?",
+        "What is Language Control Design?",
+        "What is Last Common Difference?",
+        "What is Long Continuous Design?"
+      ],
+      "correctOptionIndex": 0,
+      "pointValue": 200,
+      "difficulty": "medium"
+    },
+    {
+      "id": "computers_09",
+      "prompt": "In the programming language \"Python\", which of these statements would display the string \"Hello World\" correctly?",
+      "options": [
+        "What is printf(\"Hello World\")?",
+        "What is console.log(\"Hello World\")?",
+        "What is echo \"Hello World\"?",
+        "What is print(\"Hello World\")?"
+      ],
+      "correctOptionIndex": 3,
+      "pointValue": 300,
+      "difficulty": "medium"
+    },
+    {
+      "id": "computers_10",
+      "prompt": "On which computer hardware device is the BIOS chip located?",
+      "options": [
+        "What is Graphics Processing Unit?",
+        "What is Motherboard?",
+        "What is Hard Disk Drive?",
+        "What is Central Processing Unit?"
+      ],
+      "correctOptionIndex": 1,
+      "pointValue": 300,
+      "difficulty": "medium"
+    },
+    {
+      "id": "computers_11",
+      "prompt": "What does the term GPU stand for?",
+      "options": [
+        "What is Graphical Proprietary Unit?",
+        "What is Gaming Processor Unit?",
+        "What is Graphite Producing Unit?",
+        "What is Graphics Processing Unit?"
+      ],
+      "correctOptionIndex": 3,
+      "pointValue": 300,
+      "difficulty": "medium"
+    },
+    {
+      "id": "computers_12",
+      "prompt": "What does the term MIME stand for, in regards to computing?",
+      "options": [
+        "What is Multipurpose Interleave Mail Exchange?",
+        "What is Mail Internet Mail Exchange?",
+        "What is Multipurpose Internet Mail Extensions?",
+        "What is Mail Interleave Method Exchange?"
+      ],
+      "correctOptionIndex": 2,
+      "pointValue": 300,
+      "difficulty": "medium"
+    },
+    {
+      "id": "computers_13",
+      "prompt": "Originally used in PCM adapters, what frequency is the standard for sampling audio in the Compact Disc Digital Audio format?",
+      "options": [
+        "What is 32.0 kHz?",
+        "What is 1.5 MHz?",
+        "What is 44.1 kHz?",
+        "What is 20.5 kHz?"
+      ],
+      "correctOptionIndex": 2,
+      "pointValue": 400,
+      "difficulty": "medium"
+    },
+    {
+      "id": "computers_14",
+      "prompt": "How many bytes are in a single Kibibyte?",
+      "options": [
+        "What is 2400?",
+        "What is 1024?",
+        "What is 1000?",
+        "What is 1240?"
+      ],
+      "correctOptionIndex": 1,
+      "pointValue": 400,
+      "difficulty": "medium"
+    },
+    {
+      "id": "computers_15",
+      "prompt": "Generally, which component of a computer draws the most power?",
+      "options": [
+        "What is Power Supply?",
+        "What is Video Card?",
+        "What is Processor?",
+        "What is Hard Drive?"
+      ],
+      "correctOptionIndex": 1,
+      "pointValue": 400,
+      "difficulty": "medium"
+    },
+    {
+      "id": "computers_16",
+      "prompt": "What is the correct term for the metal object in between the CPU and the CPU fan within a computer system?",
+      "options": [
+        "What is Heat Vent?",
+        "What is Temperature Decipator?",
+        "What is Heat Sink?",
+        "What is CPU Vent?"
+      ],
+      "correctOptionIndex": 2,
+      "pointValue": 400,
+      "difficulty": "medium"
+    },
+    {
+      "id": "computers_17",
+      "prompt": "Which of these Cherry MX mechanical keyboard switches is both tactile and clicky?",
+      "options": [
+        "What is Cherry MX Brown?",
+        "What is Cherry MX Black?",
+        "What is Cherry MX Blue?",
+        "What is Cherry MX Red?"
+      ],
+      "correctOptionIndex": 2,
+      "pointValue": 500,
+      "difficulty": "hard"
+    },
+    {
+      "id": "computers_18",
+      "prompt": "Australia, Japan, and Southeast Asia are in which ITU Region?",
+      "options": [
+        "What is Region 3?",
+        "What is Region 4?",
+        "What is Region 2?",
+        "What is Region 1?"
+      ],
+      "correctOptionIndex": 0,
+      "pointValue": 500,
+      "difficulty": "hard"
+    },
+    {
+      "id": "computers_19",
+      "prompt": "What major programming language does Unreal Engine 4 use?",
+      "options": [
+        "What is Assembly?",
+        "What is C#?",
+        "What is ECMAScript?",
+        "What is C++?"
+      ],
+      "correctOptionIndex": 3,
+      "pointValue": 500,
+      "difficulty": "hard"
+    },
+    {
+      "id": "computers_20",
+      "prompt": "What is the name of the process that sends one qubit of information using two bits of classical information?",
+      "options": [
+        "What is Quantum Programming?",
+        "What is Quantum Entanglement?",
+        "What is Quantum Teleportation?",
+        "What is Super Dense Coding?"
+      ],
+      "correctOptionIndex": 2,
+      "pointValue": 500,
+      "difficulty": "hard"
+    }
+  ]
+}

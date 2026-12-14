@@ -1,0 +1,267 @@
+{
+  "categoryId": "sports",
+  "categoryName": "Sports & Games",
+  "source": "Open Trivia Database (opentdb.com)",
+  "questions": [
+    {
+      "id": "sports_01",
+      "prompt": "When was the FC Schalke 04 founded?",
+      "options": [
+        "What is 1909?",
+        "What is 1904?",
+        "What is 2008?",
+        "What is 1999?"
+      ],
+      "correctOptionIndex": 1,
+      "pointValue": 100,
+      "difficulty": "easy"
+    },
+    {
+      "id": "sports_02",
+      "prompt": "What team won the 2016 MLS Cup?",
+      "options": [
+        "What is Seattle Sounders?",
+        "What is Montreal Impact?",
+        "What is Colorado Rapids?",
+        "What is Toronto FC?"
+      ],
+      "correctOptionIndex": 0,
+      "pointValue": 100,
+      "difficulty": "easy"
+    },
+    {
+      "id": "sports_03",
+      "prompt": "In the 2014 FIFA World Cup, what was the final score in the match Brazil - Germany?",
+      "options": [
+        "What is 1-5?",
+        "What is 1-7?",
+        "What is 2-6?",
+        "What is 1-6?"
+      ],
+      "correctOptionIndex": 1,
+      "pointValue": 100,
+      "difficulty": "easy"
+    },
+    {
+      "id": "sports_04",
+      "prompt": "What is the name of the \"tool\" used to hit the white ball in snooker or billiards?",
+      "options": [
+        "What is Bat?",
+        "What is Racquet?",
+        "What is Mallet?",
+        "What is Cue?"
+      ],
+      "correctOptionIndex": 3,
+      "pointValue": 100,
+      "difficulty": "easy"
+    },
+    {
+      "id": "sports_05",
+      "prompt": "Which English football club has the nickname 'The Foxes'?",
+      "options": [
+        "What is Leicester City?",
+        "What is Bradford City?",
+        "What is Northampton Town?",
+        "What is West Bromwich Albion?"
+      ],
+      "correctOptionIndex": 0,
+      "pointValue": 200,
+      "difficulty": "easy"
+    },
+    {
+      "id": "sports_06",
+      "prompt": "Which NFL team plays for New England?",
+      "options": [
+        "What is Dolphins?",
+        "What is Chiefs?",
+        "What is Patriots?",
+        "What is 49ers?"
+      ],
+      "correctOptionIndex": 2,
+      "pointValue": 200,
+      "difficulty": "easy"
+    },
+    {
+      "id": "sports_07",
+      "prompt": "What year did the New Orleans Saints win the Super Bowl?",
+      "options": [
+        "What is 2011?",
+        "What is 2008?",
+        "What is 2009?",
+        "What is 2010?"
+      ],
+      "correctOptionIndex": 3,
+      "pointValue": 200,
+      "difficulty": "easy"
+    },
+    {
+      "id": "sports_08",
+      "prompt": "Which of these teams isn't a member of the NHL's \"Original Six\" era?",
+      "options": [
+        "What is Toronto Maple Leafs?",
+        "What is Philadelphia Flyers?",
+        "What is New York Rangers?",
+        "What is Boston Bruins?"
+      ],
+      "correctOptionIndex": 1,
+      "pointValue": 200,
+      "difficulty": "medium"
+    },
+    {
+      "id": "sports_09",
+      "prompt": "Edson Arantes do Nascimento is the full name of which legendary football player?",
+      "options": [
+        "Who is Zico?",
+        "Who is Romário?",
+        "Who is Ronaldinho?",
+        "Who is Pelé?"
+      ],
+      "correctOptionIndex": 3,
+      "pointValue": 300,
+      "difficulty": "medium"
+    },
+    {
+      "id": "sports_10",
+      "prompt": "What cricketing term denotes a batsman being dismissed with a score of zero?",
+      "options": [
+        "What is Bye?",
+        "What is Duck?",
+        "What is Carry?",
+        "What is Beamer?"
+      ],
+      "correctOptionIndex": 1,
+      "pointValue": 300,
+      "difficulty": "medium"
+    },
+    {
+      "id": "sports_11",
+      "prompt": "Which Formula One driver was nicknamed 'The Professor'?",
+      "options": [
+        "What is Ayrton Senna?",
+        "What is Emerson Fittipaldi?",
+        "What is Alain Prost?",
+        "What is Niki Lauda?"
+      ],
+      "correctOptionIndex": 2,
+      "pointValue": 300,
+      "difficulty": "medium"
+    },
+    {
+      "id": "sports_12",
+      "prompt": "What is the exact length of one non-curved part in Lane 1 of an Olympic Track?",
+      "options": [
+        "What is 84.39m?",
+        "What is 100yd?",
+        "What is 100m?",
+        "What is 109.36yd?"
+      ],
+      "correctOptionIndex": 0,
+      "pointValue": 300,
+      "difficulty": "medium"
+    },
+    {
+      "id": "sports_13",
+      "prompt": "Which NBA player has the most games played over the course of their career?",
+      "options": [
+        "Who is Kobe Bryant?",
+        "Who is Kevin Garnett?",
+        "Who is Robert Parish?",
+        "Who is Kareem Abdul-Jabbar?"
+      ],
+      "correctOptionIndex": 2,
+      "pointValue": 400,
+      "difficulty": "medium"
+    },
+    {
+      "id": "sports_14",
+      "prompt": "Who was the first footballer to score 200 goals in the English Premier League?",
+      "options": [
+        "Who is Wayne Rooney?",
+        "Who is Alan Shearer?",
+        "Who is Robbie Fowler?",
+        "Who is Thierry Henry?"
+      ],
+      "correctOptionIndex": 1,
+      "pointValue": 400,
+      "difficulty": "medium"
+    },
+    {
+      "id": "sports_15",
+      "prompt": "The F1 season of 1994 is remembered for what tragic event?",
+      "options": [
+        "What is Verstappen on Fire (Germany)?",
+        "What is Schumacher's Ban (Britain)?",
+        "What is the Showdown (Australia)?",
+        "What is Death of Ayrton Senna (San Marino)?"
+      ],
+      "correctOptionIndex": 3,
+      "pointValue": 400,
+      "difficulty": "medium"
+    },
+    {
+      "id": "sports_16",
+      "prompt": "In what country were the 2014 Winter Olympics held in the town of Sochi?",
+      "options": [
+        "What is Russia?",
+        "What is Norway?",
+        "What is Canada?",
+        "What is South Korea?"
+      ],
+      "correctOptionIndex": 0,
+      "pointValue": 400,
+      "difficulty": "medium"
+    },
+    {
+      "id": "sports_17",
+      "prompt": "Which year was the third Super Bowl held?",
+      "options": [
+        "What is 1968?",
+        "What is 1970?",
+        "What is 1969?",
+        "What is 1971?"
+      ],
+      "correctOptionIndex": 2,
+      "pointValue": 500,
+      "difficulty": "hard"
+    },
+    {
+      "id": "sports_18",
+      "prompt": "Who scored the injury time winning goal in the 1999 UEFA Champions League final between Manchester United and Bayern Munich?",
+      "options": [
+        "Who is Andy Cole?",
+        "Who is David Beckham?",
+        "Who is Dwight Yorke?",
+        "Who is Ole Gunnar Solskjær?"
+      ],
+      "correctOptionIndex": 3,
+      "pointValue": 500,
+      "difficulty": "hard"
+    },
+    {
+      "id": "sports_19",
+      "prompt": "The Mazda 787B won the 24 Hours of Le Mans in what year?",
+      "options": [
+        "What is 1990?",
+        "What is 2000?",
+        "What is 1991?",
+        "What is 1987?"
+      ],
+      "correctOptionIndex": 2,
+      "pointValue": 500,
+      "difficulty": "hard"
+    },
+    {
+      "id": "sports_20",
+      "prompt": "Who won the 1998 Daytona 500?",
+      "options": [
+        "Who is Dale Earnhardt?",
+        "Who is Jeff Gordon?",
+        "Who is Michael Walltrip?",
+        "Who is John Anderson?"
+      ],
+      "correctOptionIndex": 0,
+      "pointValue": 500,
+      "difficulty": "hard"
+    }
+  ]
+}

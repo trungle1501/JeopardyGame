@@ -1,6 +1,6 @@
 # Báo cáo Kiểm thử 4 Tầng, Dữ liệu Test, Playtest, Bug Log & Benchmark
 
-> Kết quả đo thực tế trên cấu hình **Release / .NET 8.0**: **65 / 65 PASS** (`Failed: 0`, `Skipped: 0`, `Total time: 9.7728 s`), biên dịch Release `0 Warning, 0 Error` (`4.23 s`).
+> Kết quả đo thực tế trên cấu hình **Release / .NET 8.0**: **66 / 66 PASS** (`Failed: 0`, `Skipped: 0`, `Total time: 11.7414 s`), biên dịch Release `0 Warning, 0 Error` (`4.23 s`).
 
 ---
 
@@ -9,7 +9,7 @@
 | Tầng | Thư mục / Tệp | Mục tiêu kiểm chứng |
 | :--- | :--- | :--- |
 | **Tầng 0: Fixtures** | `tests/Jeopardy.Core.Tests/TestData/*.json` | 7 tệp JSON ngoài: `valid_balance_custom.json`, `corrupt_balance_syntax.json`, `invalid_balance_values.json`, `corrupt_save_syntax.json`, `corrupt_save_missing_fields.json`, `invalid_questions_pack.json`, `benchmark_scenarios.json`. |
-| **Tầng 1: Unit & State** | `Unit/CoreDomainUnitTests.cs`, `Unit/StateMachineAndGuardTests.cs` | EP/BVA cho `GameConfig`, `ScoreCalculator`, 6 `ITileEffect`, `Participant`, AI heuristics, Live OCP, eager unique-ID check và ma trận Guard của 5 lớp `GameRoundState` (`TC01–TC27`, `SM01–SM06`). |
+| **Tầng 1: Unit & State** | `Unit/CoreDomainUnitTests.cs`, `Unit/StateMachineAndGuardTests.cs` | EP/BVA cho `GameConfig` (kể cả độ khó riêng từng Bot `TC28`), `ScoreCalculator`, 6 `ITileEffect`, `Participant`, AI heuristics, Live OCP, eager unique-ID check và ma trận Guard của 5 lớp `GameRoundState` (`TC01–TC28`, `SM01–SM06`). |
 | **Tầng 2: Integration** | `Integration/PersistenceAndDataIntegrationTests.cs` | Save/Load round-trip (cả pha `Reattempt`), 2-slot auto-overwrite, JSON hỏng/thiếu trường/mảng `Tiles: null`, cấu hình cân bằng tùy chỉnh, gói câu hỏi lỗi, Top 3 HighScore, kiểm định đủ 200 câu hỏi thật (`IT01–IT10`). |
 | **Tầng 3: Regression** | `Regression/RegressionAndMutationTests.cs` | Chống vòng lặp vô hạn `SkipNextTurn`, hủy Observer an toàn, đổi cấp độ Bot runtime, cô lập phiên khi Replay, chặn khôi phục `SelectingTile` rỗng (`REG01–REG05`). |
 | **Tầng 4: Benchmark** | `Benchmarks/StatisticalAndPerformanceBenchmarks.cs` | Kiểm định thống kê $\chi^2$ cho CSPRNG & Fisher-Yates, hội tụ Monte Carlo AI Bot, thông lượng 1.000 ván headless, độ trễ Save/Load (`BM01–BM05`). |
@@ -20,15 +20,15 @@
 
 | Mã | Nội dung đo đạc | Cấu hình | Kết quả thực đo | Ngưỡng kiểm định | Trạng thái |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `BM01` | Độ đồng đều CSPRNG `NextInt(0, 25)` | 100.000 mẫu, 25 ô | $\chi^2 = 13.4555$, biên `[3913, 4100]`, `11 ms` | $\chi^2 < 51.18$ ($\alpha = 0.001$) | PASS |
-| `BM02` | Phân bố không gian Fisher-Yates (`DeathQuestion`) | 10.000 bảng Chaos | $\chi^2 = 13.0300$, biên `[374, 429]`, `358 ms` | Đủ 10/25 ô đặc biệt; $\chi^2 < 51.18$ | PASS |
-| `BM03` | Hội tụ xác suất AI Bot (`Easy / Medium / Hard`) | 30.000 lượt / cấp | `0.5982` / `0.7028` / `0.9002` ($\Delta \le 0.0028$) | $\|\Delta\| \le 0.015$ | PASS |
-| `BM04` | Thông lượng mô phỏng headless trọn ván | 1.000 ván (500 Chaos + 500 Classic) | `23.884` lượt, `41` Reattempt, `204 ms` (`0.2042 ms/ván`, `4.896,4 ván/s`) | `< 20.0 ms/ván`, `0` softlock | PASS |
-| `BM05` | Độ trễ tuần tự hóa Save/Load JSON | 500 vòng lặp | `9.961 bytes`; Save `1.6210 ms`, Load+Restore `15.0209 ms` (tổng `16.6419 ms`) | `< 25.0 ms/vòng` | PASS |
+| `BM01` | Độ đồng đều CSPRNG `NextInt(0, 25)` | 100.000 mẫu, 25 ô | $\chi^2 = 22.5790$, biên `[3876, 4153]`, `16 ms` | $\chi^2 < 51.18$ ($\alpha = 0.001$) | PASS |
+| `BM02` | Phân bố không gian Fisher-Yates (`DeathQuestion`) | 10.000 bảng Chaos | $\chi^2 = 33.9700$, biên `[350, 450]`, `804 ms` | Đủ 10/25 ô đặc biệt; $\chi^2 < 51.18$ | PASS |
+| `BM03` | Hội tụ xác suất AI Bot (`Easy / Medium / Hard`) | 30.000 lượt / cấp | `0.6023` / `0.6965` / `0.8992` ($\Delta \le 0.0035$) | $\|\Delta\| \le 0.015$ | PASS |
+| `BM04` | Thông lượng mô phỏng headless trọn ván | 1.000 ván (500 Chaos + 500 Classic) | `23.764` lượt, `47` Reattempt, `276 ms` (`0.2763 ms/ván`, `3.618,9 ván/s`) | `< 20.0 ms/ván`, `0` softlock | PASS |
+| `BM05` | Độ trễ tuần tự hóa Save/Load JSON | 500 vòng lặp | `9.974 bytes`; Save `1.8107 ms`, Load+Restore `14.9094 ms` (tổng `16.7200 ms`) | `< 25.0 ms/vòng` | PASS |
 
 ---
 
-## 3. Nhật ký Lỗi (Bug Log — 9 Lỗi thực tế phát hiện qua Kiểm thử & Rà soát mã nguồn)
+## 3. Nhật ký Lỗi (Bug Log — 10 Lỗi thực tế phát hiện qua Kiểm thử & Rà soát mã nguồn)
 
 | Bug-ID | Mô tả / Bước tái hiện | Nguyên nhân gốc (Root Cause) | Vị trí sửa | Kiểm chứng | Trạng thái |
 | :--- | :--- | :--- | :--- | :--- | :--- |

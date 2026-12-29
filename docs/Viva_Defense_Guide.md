@@ -58,10 +58,10 @@ Nếu giảng viên yêu cầu **thêm 1 hiệu ứng ô mới** (ví dụ `Stea
 
 ---
 
-## 5. Kịch bản Live Fault-Injection (Mutation Check 30 giây — Bộ 65/65 PASS)
+## 5. Kịch bản Live Fault-Injection (Mutation Check 30 giây — Bộ 66/66 PASS)
 Thử tiêm 1 trong 3 lỗi sau rồi chạy `dotnet test JeopardyGame.sln -c Release`:
 1. Đổi `Math.Ceiling` thành `Math.Floor` trong `ScoreCalculator.DivideCeiling` → **`TC04` và `TC07` FAIL đỏ ngay lập tức!**
 2. Đổi `gap <= scoreGapThreshold` thành `gap < scoreGapThreshold` trong `PlayerScoreboard.ShouldTriggerReattempt` → **`TC16` (biên 200) FAIL đỏ ngay lập tức!**
 3. Đổi `roll < AccuracyRate` thành `roll <= AccuracyRate` trong `BotDecisionStrategyBase.ChooseAnswerIndex` → **`TC11` (biên 0.60/0.70/0.90) FAIL đỏ ngay lập tức!**
 
-Ngoài ra, bộ `Benchmarks/StatisticalAndPerformanceBenchmarks.cs` (`BM01–BM05`, xem `docs/benchmark_results.json`) kiểm chứng thực nghiệm CSPRNG (`χ² = 13.4555`), Fisher-Yates (`χ² = 13.0300`), độ hội tụ AI Bot (30.000 lượt/cấp), 1.000 ván headless (`0.2042 ms/ván`, `4.896,4 ván/s`) và độ trễ Save/Load (`Save = 1.6210 ms`, `Load = 15.0209 ms`).
+Ngoài ra, bộ `Benchmarks/StatisticalAndPerformanceBenchmarks.cs` (`BM01–BM05`, xem `docs/benchmark_results.json`) kiểm chứng thực nghiệm CSPRNG (`χ² = 22.5790`), Fisher-Yates (`χ² = 33.9700`), độ hội tụ AI Bot (30.000 lượt/cấp), 1.000 ván headless (`0.2763 ms/ván`, `3.618,9 ván/s`) và độ trễ Save/Load (`Save = 1.8107 ms`, `Load = 14.9094 ms`).

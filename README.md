@@ -37,6 +37,7 @@ Ví dụ minh họa phép làm tròn lên `Math.Ceiling`: `105 / 2 = 53` và `-1
 
 ### 2.3. AI Bot 3 cấp độ & Tạm dừng chống nhìn trộm
 - **AI Bot (`IBotDecisionStrategy` + `BotStrategyFactory`):**
+  - Hỗ trợ **chọn độ khó riêng cho từng Bot** (`GameConfig.BotDifficulties`) khi chơi nhiều Bot (hiển thị các nút chọn `Bot 1..3` ngay tại khung `BOT INTELLIGENCE` trên `FrmStartSetup`).
   - `Easy` (60% đúng): chọn ngẫu nhiên trong các ô còn mở.
   - `Medium` (70% đúng): ưu tiên vùng điểm trung bình `200–400`.
   - `Hard` (90% đúng): tính chênh lệch điểm với đội dẫn đầu để săn ô `400–500` khi bị dẫn/hòa hoặc giữ nhịp an toàn `300–400` khi dẫn trước.
@@ -93,7 +94,7 @@ JeopardyGame_Nhom12_v2026/
 │   └── Jeopardy.App/                   # WinForms UI, GameController (MVC), AuroraTheme, CategoryDoodleRenderer,
 │                                       # PauseOverlayControl, WinFormsAudioService
 ├── tests/
-│   └── Jeopardy.Core.Tests/            # 65 ca kiểm thử MSTest theo kiến trúc 4 tầng
+│   └── Jeopardy.Core.Tests/            # 66 ca kiểm thử MSTest theo kiến trúc 4 tầng
 │       ├── TestData/                   # 7 tệp dữ liệu JSON (hợp lệ, lỗi cú pháp, thiếu trường, benchmark)
 │       ├── Unit/                       # CoreDomainUnitTests.cs, StateMachineAndGuardTests.cs
 │       ├── Integration/                # PersistenceAndDataIntegrationTests.cs (IT01–IT10)
@@ -135,7 +136,7 @@ JeopardyGame_Nhom12_v2026/
 # 1. Build Release (thời gian đo thực tế: ~4.23s, 0 Warning, 0 Error)
 dotnet build JeopardyGame.sln --configuration Release
 
-# 2. Chạy toàn bộ 65 kiểm thử 4 tầng + Benchmark thống kê & hiệu năng (~9.77s)
+# 2. Chạy toàn bộ 66 kiểm thử 4 tầng + Benchmark thống kê & hiệu năng (~11.74s)
 dotnet test JeopardyGame.sln --configuration Release --logger "console;verbosity=normal"
 
 # 3. Chạy chỉ nhóm Benchmark với log chi tiết từng chỉ số
@@ -149,13 +150,13 @@ dotnet run --project src/Jeopardy.App/Jeopardy.App.csproj
 
 ## 7. Tóm tắt kết quả Kiểm thử & Benchmark thực nghiệm (.NET 8 Release)
 
-- **Tổng số ca kiểm thử:** **65/65 PASS** (`Failed: 0`, `Skipped: 0`, tổng thời gian `9.7728 s`).
+- **Tổng số ca kiểm thử:** **66/66 PASS** (`Failed: 0`, `Skipped: 0`, tổng thời gian `11.7414 s`).
 - **Kết quả đo thực nghiệm (`docs/benchmark_results.json`):**
-  - `BM01` (CSPRNG `NextInt(0, 25)` — `100,000` mẫu): `χ² = 13.4555` (ngưỡng tới hạn `α = 0.001`: `51.18`), biên `[3913, 4100]`, `11 ms`.
-  - `BM02` (Fisher-Yates — `10,000` bảng Chaos): đủ `10/25` ô đặc biệt mọi bảng, `DeathQuestion` phân bố `χ² = 13.0300` (ngưỡng `51.18`), biên `[374, 429]`, `358 ms`.
-  - `BM03` (Bot Monte Carlo — `30,000` lượt/cấp): `Easy = 0.5982` (`Δ = -0.0018`), `Medium = 0.7028` (`Δ = +0.0028`), `Hard = 0.9002` (`Δ = +0.0002`).
-  - `BM04` (Mô phỏng không giao diện — `1,000` ván trọn vẹn, `500` Chaos + `500` Classic): `23,884` lượt, `41` vòng Reattempt, `0` lỗi / `0` softlock, trung bình `0.2042 ms/ván` (`4,896.4 ván/giây`).
-  - `BM05` (Save/Load JSON — `500` vòng lặp): kích thước `9,961 bytes`, trung bình `Save = 1.6210 ms`, `Load + Restore = 15.0209 ms` (`Tổng = 16.6419 ms`).
+  - `BM01` (CSPRNG `NextInt(0, 25)` — `100,000` mẫu): `χ² = 22.5790` (ngưỡng tới hạn `α = 0.001`: `51.18`), biên `[3876, 4153]`, `16 ms`.
+  - `BM02` (Fisher-Yates — `10,000` bảng Chaos): đủ `10/25` ô đặc biệt mọi bảng, `DeathQuestion` phân bố `χ² = 33.9700` (ngưỡng `51.18`), biên `[350, 450]`, `804 ms`.
+  - `BM03` (Bot Monte Carlo — `30,000` lượt/cấp): `Easy = 0.6023` (`Δ = +0.0023`), `Medium = 0.6965` (`Δ = -0.0035`), `Hard = 0.8992` (`Δ = -0.0008`).
+  - `BM04` (Mô phỏng không giao diện — `1,000` ván trọn vẹn, `500` Chaos + `500` Classic): `23,764` lượt, `47` vòng Reattempt, `0` lỗi / `0` softlock, trung bình `0.2763 ms/ván` (`3,618.9 ván/giây`).
+  - `BM05` (Save/Load JSON — `500` vòng lặp): kích thước `9,974 bytes`, trung bình `Save = 1.8107 ms`, `Load + Restore = 14.9094 ms` (`Tổng = 16.7200 ms`).
 
 ---
 

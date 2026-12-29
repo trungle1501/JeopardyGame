@@ -40,6 +40,8 @@ public sealed class BalanceSettings
             throw new InvalidGameConfigException("Jeopardy board must be 5 columns x 5 rows.");
         if (pointValues == null || pointValues.Count != 5)
             throw new InvalidGameConfigException("Point values must contain exactly 5 tiers (100..500).");
+        if (pointValues.Any(p => p < 100 || p > 500 || p % 100 != 0))
+            throw new InvalidGameConfigException("Each point tier must be a multiple of 100 within [100..500].");
         if (maxBonusOrPenalty <= 0 || maxBonusOrPenalty > 300 || minBonusOrPenalty <= 0 || minBonusOrPenalty > maxBonusOrPenalty)
             throw new InvalidGameConfigException("Bonus/Penalty bounds must satisfy 0 < min <= max <= 300.");
         if (reattemptScoreGapThreshold < 0)

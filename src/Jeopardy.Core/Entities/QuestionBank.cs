@@ -20,6 +20,11 @@ public sealed class CategoryPack
         var list = questions?.ToList() ?? throw new InvalidQuestionBankException($"Category '{categoryId}' has null questions.");
         if (list.Count < 5)
             throw new InvalidQuestionBankException($"Category '{categoryName}' must have at least 5 questions (found {list.Count}).");
+        if (list.Any(q => q == null))
+            throw new InvalidQuestionBankException($"Category '{categoryName}' contains a null question entry.");
+        int uniqueIdCount = list.Select(q => q.Id).Distinct(StringComparer.OrdinalIgnoreCase).Count();
+        if (uniqueIdCount < 5)
+            throw new InvalidQuestionBankException($"Category '{categoryName}' must have at least 5 unique question IDs (found {uniqueIdCount}).");
 
         CategoryId = categoryId.Trim();
         CategoryName = string.IsNullOrWhiteSpace(categoryName) ? CategoryId : categoryName.Trim();

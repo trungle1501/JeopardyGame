@@ -387,8 +387,12 @@ public sealed class GameSession
             throw new SaveCorruptedException("Save snapshot is null.");
         if (snapshot.Participants == null || snapshot.Participants.Count < 2 || snapshot.Participants.Count > 4)
             throw new SaveCorruptedException("Save file has invalid participant count (must be 2..4).");
+        if (snapshot.Participants.Any(p => p == null))
+            throw new SaveCorruptedException("Save file contains a null participant entry.");
         if (snapshot.Columns == null || snapshot.Columns.Count != 5)
             throw new SaveCorruptedException("Save file must contain exactly 5 category columns.");
+        if (snapshot.Columns.Any(c => c == null))
+            throw new SaveCorruptedException("Save file contains a null column entry.");
 
         var humanNames = snapshot.Participants.Where(p => !p.IsBot).Select(p => p.Name).ToList();
         int botCount = snapshot.Participants.Count(p => p.IsBot);
@@ -437,6 +441,11 @@ public sealed class GameSession
 
             foreach (var ts in orderedTiles)
             {
+                if (ts == null)
+                    throw new SaveCorruptedException($"Column '{cs.CategoryName}' in save file contains a null tile entry.");
+                if (ts.PointValue < 100 || ts.PointValue > 500 || ts.PointValue % 100 != 0)
+                    throw new SaveCorruptedException($"Tile in column '{cs.CategoryName}' has invalid point value ({ts.PointValue}).");
+
                 Question q = questionBank.FindQuestionById(ts.QuestionId)
                     ?? throw new SaveCorruptedException($"Question '{ts.QuestionId}' referenced in save file was not found in QuestionBank.");
 
@@ -469,8 +478,11 @@ public sealed class GameSession
 
         Question? activeReattempt = null;
         GameRoundState state;
-        if (snapshot.CurrentPhase == RoundPhase.Reattempt && !string.IsNullOrWhiteSpace(snapshot.ActiveReattemptQuestionId))
+        int remainingCount = restoredColumns.Sum(c => c.RemainingTileCount);
+        if (snapshot.CurrentPhase == RoundPhase.Reattempt)
         {
+            if (string.IsNullOrWhiteSpace(snapshot.ActiveReattemptQuestionId))
+                throw new SaveCorruptedException("Reattempt save state is missing ActiveReattemptQuestionId.");
             activeReattempt = questionBank.FindQuestionById(snapshot.ActiveReattemptQuestionId)
                 ?? throw new SaveCorruptedException("Reattempt question in save file was not found.");
             state = new ReattemptState();
@@ -481,6 +493,8 @@ public sealed class GameSession
         }
         else
         {
+            if (remainingCount == 0)
+                throw new SaveCorruptedException("Save file is in SelectingTile phase but has 0 remaining clues.");
             state = new SelectingTileState();
         }
 
@@ -506,7 +520,15 @@ public sealed class GameSession
         // Cho doi xep thu 2 trong Top 2 (doi bam duoi trong pham vi <= 200 diem) quyen tra loi Reattempt lat keo
         var topTwo = Scoreboard.GetTopTwoActiveContenders();
         Participant challenger = topTwo.Count >= 2 ? topTwo[1] : topTwo[0];
-        int challengerIndex = Scoreboard.Participants.ToList().FindIndex(p => p.Id == challenger.Id);
+        int challengerIndex = -1;
+        for (int i = 0; i < Scoreboard.Participants.Count; i++)
+        {
+            if (Scoreboard.Participants[i].Id == challenger.Id)
+            {
+                challengerIndex = i;
+                break;
+            }
+        }
         if (challengerIndex >= 0)
         {
             Scoreboard.SetCurrentTurnIndex(challengerIndex);

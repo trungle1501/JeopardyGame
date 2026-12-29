@@ -1,0 +1,13 @@
+{
+  "csprngSampleCount": 100000,
+  "csprngBins": 25,
+  "csprngChiSquareCriticalAlpha001": 51.18,
+  "fisherYatesBoardCount": 10000,
+  "fisherYatesChiSquareCriticalAlpha001": 51.18,
+  "botMonteCarloTrialsPerDifficulty": 30000,
+  "botAccuracyTolerance": 0.015,
+  "headlessGameCount": 1000,
+  "saveLoadRoundTripCount": 500,
+  "maxAvgGameDurationMs": 20.0,
+  "maxAvgSaveLoadMs": 25.0
+}

@@ -15,4 +15,9 @@
     <ProjectReference Include="..\..\src\Jeopardy.Core\Jeopardy.Core.csproj" />
     <ProjectReference Include="..\..\src\Jeopardy.Data\Jeopardy.Data.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <None Update="TestData\**\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
 </Project>

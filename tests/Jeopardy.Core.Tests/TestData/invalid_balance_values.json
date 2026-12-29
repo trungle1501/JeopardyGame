@@ -1,0 +1,14 @@
+{
+  "version": "1.0-invalid",
+  "boardColumns": 3,
+  "boardRows": 5,
+  "pointValues": [100, 200, 300, 400, 500],
+  "deductOnWrongAnswer": true,
+  "maxBonusOrPenalty": -50,
+  "minBonusOrPenalty": 100,
+  "reattemptScoreGapThreshold": -10,
+  "maxSaveSlots": 2,
+  "maxHighScores": 3,
+  "bgmLoopDelaySeconds": 3,
+  "defaultAudioVolume": 50
+}

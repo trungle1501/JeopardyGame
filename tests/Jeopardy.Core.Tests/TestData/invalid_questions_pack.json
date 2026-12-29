@@ -1,0 +1,22 @@
+{
+  "categoryId": "broken_pack",
+  "categoryName": "Broken Pack",
+  "questions": [
+    {
+      "id": "bp_1",
+      "prompt": "Broken question 1?",
+      "options": ["What is A?", "What is B?", "What is C?", "What is D?"],
+      "correctOptionIndex": 9,
+      "pointValue": 100,
+      "difficulty": "easy"
+    },
+    {
+      "id": "bp_2",
+      "prompt": "Broken question 2?",
+      "options": ["What is A?", "What is B?", "What is C?", "What is D?"],
+      "correctOptionIndex": 0,
+      "pointValue": 200,
+      "difficulty": "easy"
+    }
+  ]
+}

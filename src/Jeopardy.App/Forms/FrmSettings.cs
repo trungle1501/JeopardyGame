@@ -169,7 +169,7 @@ public sealed class FrmSettings : Form
 
     private void RefreshSlots()
     {
-        _slotsContainer.Controls.Clear();
+        AuroraTheme.ClearAndDispose(_slotsContainer.Controls);
         IReadOnlyList<SavedSessionSlotInfo> slots = _controller.GetSaveSlots();
 
         for (int i = 0; i < slots.Count && i < 2; i++)
@@ -244,7 +244,7 @@ public sealed class FrmSettings : Form
 
     private void RefreshHighScores()
     {
-        _scoresContainer.Controls.Clear();
+        AuroraTheme.ClearAndDispose(_scoresContainer.Controls);
         IReadOnlyList<HighScoreRecord> scores;
         try
         {

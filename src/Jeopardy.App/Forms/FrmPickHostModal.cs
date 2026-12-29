@@ -171,7 +171,12 @@ public sealed class FrmPickHostModal : Form
         {
             if (_rolling) return;
             if (e.KeyCode == Keys.R) StartRollAnimation();
-            else if (e.KeyCode is Keys.Enter or Keys.Space) { DialogResult = DialogResult.OK; Close(); }
+            else if (e.KeyCode is Keys.Enter or Keys.Space)
+            {
+                if (_btnReroll.Focused) return;
+                DialogResult = DialogResult.OK;
+                Close();
+            }
             else if (e.KeyCode == Keys.Escape) { DialogResult = DialogResult.Cancel; Close(); }
         };
 

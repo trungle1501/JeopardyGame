@@ -302,4 +302,15 @@ public sealed class FrmCategoryPicker : Form
         _btnFill.Text = _selectedIds.Count == 5 ? "SHUFFLE 5" : "FILL RANDOM";
         _btnApply.Enabled = _selectedIds.Count == 5;
     }
+
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing)
+        {
+            foreach (var card in _allCards)
+                card.Dispose();
+            _allCards.Clear();
+        }
+        base.Dispose(disposing);
+    }
 }

@@ -76,7 +76,6 @@ public enum TileClaimVisualState
 public sealed class NeonButton : Control
 {
     private bool _isHovered;
-    private bool _isPressed;
     private bool _isSelected;
     private bool _isBotHighlighted;
     private TileClaimVisualState _claimState = TileClaimVisualState.Available;
@@ -170,28 +169,7 @@ public sealed class NeonButton : Control
     {
         base.OnMouseLeave(e);
         _isHovered = false;
-        _isPressed = false;
         Invalidate();
-    }
-
-    protected override void OnMouseDown(MouseEventArgs e)
-    {
-        base.OnMouseDown(e);
-        if (e.Button == MouseButtons.Left && Enabled)
-        {
-            _isPressed = true;
-            Invalidate();
-        }
-    }
-
-    protected override void OnMouseUp(MouseEventArgs e)
-    {
-        base.OnMouseUp(e);
-        if (_isPressed)
-        {
-            _isPressed = false;
-            Invalidate();
-        }
     }
 
     protected override void OnKeyDown(KeyEventArgs e)

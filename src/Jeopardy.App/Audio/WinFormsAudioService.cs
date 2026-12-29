@@ -15,7 +15,7 @@ public sealed class WinFormsAudioService : IAudioService
     private readonly int _loopDelayMs;
     private readonly object _syncLock = new();
 
-    private System.Threading.Timer? _loopMonitorTimer;
+    private System.Windows.Forms.Timer? _loopMonitorTimer;
     private bool _bgmRequested;
     private bool _bgmOpened;
     private bool _inDelayGap;
@@ -79,11 +79,16 @@ public sealed class WinFormsAudioService : IAudioService
                 _bgmOpened = true;
             }
 
-            ApplyBgmVolumeUnsafe();
             SendMci($"play {BgmAlias} from 0");
+            ApplyBgmVolumeUnsafe();
 
-            // Timer kiem tra trang thai moi 400ms de xu ly delay 3s giua cac lan phat lap
-            _loopMonitorTimer ??= new System.Threading.Timer(OnMonitorTick, null, 400, 400);
+            // Dung WinForms Timer (cung UI thread voi MCI alias vi MCI alias gan voi thread da mo thiet bi)
+            if (_loopMonitorTimer == null)
+            {
+                _loopMonitorTimer = new System.Windows.Forms.Timer { Interval = 400 };
+                _loopMonitorTimer.Tick += OnMonitorTick;
+            }
+            _loopMonitorTimer.Start();
         }
     }
 
@@ -94,6 +99,7 @@ public sealed class WinFormsAudioService : IAudioService
         {
             _bgmRequested = false;
             _inDelayGap = false;
+            _loopMonitorTimer?.Stop();
             _loopMonitorTimer?.Dispose();
             _loopMonitorTimer = null;
 
@@ -138,7 +144,7 @@ public sealed class WinFormsAudioService : IAudioService
         }
     }
 
-    private void OnMonitorTick(object? state)
+    private void OnMonitorTick(object? sender, EventArgs e)
     {
         lock (_syncLock)
         {
@@ -150,8 +156,8 @@ public sealed class WinFormsAudioService : IAudioService
                 if (DateTime.UtcNow >= _delayEndsAtUtc)
                 {
                     _inDelayGap = false;
-                    ApplyBgmVolumeUnsafe();
                     SendMci($"play {BgmAlias} from 0");
+                    ApplyBgmVolumeUnsafe();
                 }
                 return;
             }
@@ -191,9 +197,12 @@ public sealed class WinFormsAudioService : IAudioService
             if (_disposed) return;
             _disposed = true;
             _bgmRequested = false;
+            _loopMonitorTimer?.Stop();
             _loopMonitorTimer?.Dispose();
             _loopMonitorTimer = null;
+            SendMci($"stop {BgmAlias}");
             SendMci($"close {BgmAlias}");
+            SendMci($"stop {SfxAlias}");
             SendMci($"close {SfxAlias}");
             _bgmOpened = false;
         }

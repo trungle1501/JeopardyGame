@@ -443,6 +443,36 @@ public sealed class CoreDomainUnitTests
         Assert.ThrowsException<InvalidQuestionBankException>(() => new CategoryPack("c1", "Cat", dupes));
     }
 
+    [TestMethod]
+    public void TC28_GameConfig_PerBotDifficulties_AssignsDistinctStrategies()
+    {
+        var config = new GameConfig(
+            new[] { "Trung" },
+            botCount: 2,
+            BotDifficulty.Medium,
+            TestBankBuilder.DefaultFiveCategories,
+            timerSeconds: 30,
+            GameMode.Chaos,
+            startingTurnIndex: 0,
+            botDifficulties: new[] { BotDifficulty.Medium, BotDifficulty.Hard });
+
+        var session = new GameSession(
+            config,
+            CreatePlainBalance(deductOnWrong: true),
+            TestBankBuilder.CreateSampleBank(),
+            new FakeRandomProvider(),
+            new TileEffectFactory(),
+            new BotStrategyFactory());
+
+        Assert.AreEqual(3, session.Scoreboard.Participants.Count);
+        var bot1 = (BotTeam)session.Scoreboard.Participants[1];
+        var bot2 = (BotTeam)session.Scoreboard.Participants[2];
+        Assert.AreEqual("Bot 1 (Medium)", bot1.Name);
+        Assert.AreEqual("Bot 2 (Hard)", bot2.Name);
+        Assert.AreEqual(0.70, bot1.DecisionStrategy.AccuracyRate, 1e-9);
+        Assert.AreEqual(0.90, bot2.DecisionStrategy.AccuracyRate, 1e-9);
+    }
+
     private sealed class FlatShieldBonusEffect : ITileEffect
     {
         public TileEffectType EffectType => TileEffectType.DoubleScore;

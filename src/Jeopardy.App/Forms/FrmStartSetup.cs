@@ -17,6 +17,8 @@ public sealed class FrmStartSetup : Form
     private int _humanCount = 2;
     private int _botCount = 0;
     private BotDifficulty _selectedBotDifficulty = BotDifficulty.Medium;
+    private readonly BotDifficulty[] _perBotDifficulties = { BotDifficulty.Medium, BotDifficulty.Hard, BotDifficulty.Easy };
+    private int _activeBotSlot = 0;
     private int _selectedTimerSeconds = 30;
     private GameMode _selectedMode = GameMode.Chaos;
     private List<string> _selectedCategoryIds = new();
@@ -32,6 +34,7 @@ public sealed class FrmStartSetup : Form
     private readonly TextBox[] _teamNameBoxes = new TextBox[4];
     private readonly AuroraCardPanel[] _teamBoxFrames = new AuroraCardPanel[4];
     private readonly NeonButton[] _botDiffButtons = new NeonButton[3];
+    private readonly NeonButton[] _botSlotButtons = new NeonButton[3];
     private readonly NeonButton[] _timerButtons = new NeonButton[4];
     private readonly NeonButton _btnModeChaos;
     private readonly NeonButton _btnModeClassic;
@@ -268,9 +271,40 @@ public sealed class FrmStartSetup : Form
         var botCard = new AuroraCardPanel { Dock = DockStyle.Fill, Margin = new Padding(0, 0, 0, 12), Padding = new Padding(18, 12, 18, 14) };
         var botGrid = new AuroraTableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 2, BackColor = AuroraTheme.CardSurface };
         botGrid.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100f));
-        botGrid.RowStyles.Add(new RowStyle(SizeType.Absolute, 34f));
+        botGrid.RowStyles.Add(new RowStyle(SizeType.Absolute, 36f));
         botGrid.RowStyles.Add(new RowStyle(SizeType.Percent, 100f));
-        botGrid.Controls.Add(AuroraTheme.CreateLabel("BOT INTELLIGENCE", AuroraTheme.CreateDisplayFont(12.5f), AuroraTheme.NeonGreen, backColor: AuroraTheme.CardSurface), 0, 0);
+
+        var botHeaderRow = new AuroraTableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 4, RowCount = 1, BackColor = AuroraTheme.CardSurface, Margin = new Padding(0) };
+        botHeaderRow.RowStyles.Add(new RowStyle(SizeType.Percent, 100f));
+        botHeaderRow.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100f));
+        botHeaderRow.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 114f));
+        botHeaderRow.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 114f));
+        botHeaderRow.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 114f));
+        botHeaderRow.Controls.Add(AuroraTheme.CreateLabel("BOT INTELLIGENCE", AuroraTheme.CreateDisplayFont(12f), AuroraTheme.NeonGreen, backColor: AuroraTheme.CardSurface), 0, 0);
+
+        for (int i = 0; i < 3; i++)
+        {
+            var slotBtn = new NeonButton
+            {
+                Text = $"Bot {i + 1}: {_perBotDifficulties[i]}",
+                Dock = DockStyle.Fill,
+                Margin = new Padding(2, 2, 2, 2),
+                SurfaceBackColor = AuroraTheme.CardSurface,
+                SingleLineFit = true,
+                CornerRadius = 8,
+                Font = AuroraTheme.CreateBodyFont(8.2f, FontStyle.Bold),
+                Visible = false
+            };
+            int capturedSlot = i;
+            slotBtn.Click += (_, _) =>
+            {
+                _activeBotSlot = capturedSlot;
+                RefreshSetupControls();
+            };
+            _botSlotButtons[i] = slotBtn;
+            botHeaderRow.Controls.Add(slotBtn, i + 1, 0);
+        }
+        botGrid.Controls.Add(botHeaderRow, 0, 0);
 
         var botBtnRow = new AuroraTableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 3, RowCount = 1, Padding = new Padding(0, 6, 0, 0), BackColor = AuroraTheme.CardSurface };
         botBtnRow.RowStyles.Add(new RowStyle(SizeType.Percent, 100f));
@@ -603,6 +637,7 @@ public sealed class FrmStartSetup : Form
 
         _humanCount = newHumans;
         _botCount = newBots;
+        _activeBotSlot = _botCount > 0 ? Math.Clamp(_activeBotSlot, 0, _botCount - 1) : 0;
         _hasRolledFirstTurn = false;
         _startingTurnIndex = 0;
         RefreshSetupControls();
@@ -615,8 +650,8 @@ public sealed class FrmStartSetup : Form
             string raw = _teamNameBoxes[index].Text;
             return string.IsNullOrWhiteSpace(raw) ? $"Team {index + 1}" : raw.Trim();
         }
-        int botOrder = Math.Max(1, index - _humanCount + 1);
-        return $"Bot {botOrder} ({_selectedBotDifficulty})";
+        int botIdx = Math.Clamp(index - _humanCount, 0, _perBotDifficulties.Length - 1);
+        return $"Bot {botIdx + 1} ({_perBotDifficulties[botIdx]})";
     }
 
     private void OpenPickHostDiceModal()
@@ -637,10 +672,9 @@ public sealed class FrmStartSetup : Form
 
     private void SelectBotDifficulty(BotDifficulty diff)
     {
-        _selectedBotDifficulty = diff;
-        _botDiffButtons[0].IsSelected = diff == BotDifficulty.Easy;
-        _botDiffButtons[1].IsSelected = diff == BotDifficulty.Medium;
-        _botDiffButtons[2].IsSelected = diff == BotDifficulty.Hard;
+        int targetSlot = _botCount >= 2 ? Math.Clamp(_activeBotSlot, 0, _botCount - 1) : 0;
+        _perBotDifficulties[targetSlot] = diff;
+        _selectedBotDifficulty = _perBotDifficulties[0];
 
         // Dong bo lai ten Bot o ket qua Roll Dice neu nguoi choi doi cap do sau khi tung xuc xac
         RefreshSetupControls();
@@ -711,7 +745,8 @@ public sealed class FrmStartSetup : Form
                 selectedCategoryIds: _selectedCategoryIds,
                 timerSeconds: _selectedTimerSeconds,
                 mode: _selectedMode,
-                startingTurnIndex: _startingTurnIndex);
+                startingTurnIndex: _startingTurnIndex,
+                botDifficulties: _perBotDifficulties.Take(_botCount).ToList());
 
             // Hien thi man hinh tom tat luat choi (Classic / Chaos Mode) giong HOW TO PLAY tren jeopardyplay.com
             using var rulesModal = new FrmRulesOverview(config, _controller.GetBalanceSettings());
@@ -790,6 +825,23 @@ public sealed class FrmStartSetup : Form
         {
             _teamBoxFrames[i].Visible = i < _humanCount;
             _teamNameBoxes[i].Enabled = i < _humanCount;
+        }
+
+        int activeDiffSlot = _botCount >= 2 ? Math.Clamp(_activeBotSlot, 0, _botCount - 1) : 0;
+        _activeBotSlot = activeDiffSlot;
+        BotDifficulty activeDiff = _perBotDifficulties[activeDiffSlot];
+        _botDiffButtons[0].IsSelected = activeDiff == BotDifficulty.Easy;
+        _botDiffButtons[1].IsSelected = activeDiff == BotDifficulty.Medium;
+        _botDiffButtons[2].IsSelected = activeDiff == BotDifficulty.Hard;
+        for (int i = 0; i < 3; i++)
+        {
+            bool showSlot = _botCount >= 2 && i < _botCount;
+            _botSlotButtons[i].Visible = showSlot;
+            if (showSlot)
+            {
+                _botSlotButtons[i].Text = $"Bot {i + 1}: {_perBotDifficulties[i]}";
+                _botSlotButtons[i].IsSelected = i == _activeBotSlot;
+            }
         }
 
         int total = _humanCount + _botCount;

@@ -399,8 +399,12 @@ public sealed class GameSession
         if (humanNames.Count < 1)
             throw new SaveCorruptedException("Save file must contain at least 1 human team.");
 
+        var botDiffs = snapshot.Participants
+            .Where(p => p.IsBot)
+            .Select(p => p.BotDifficulty ?? snapshot.BotDifficulty)
+            .ToList();
         var categoryIds = snapshot.Columns.OrderBy(c => c.ColumnIndex).Select(c => c.CategoryId).ToList();
-        var config = new GameConfig(humanNames, botCount, snapshot.BotDifficulty, categoryIds, snapshot.TimerSeconds, snapshot.Mode);
+        var config = new GameConfig(humanNames, botCount, snapshot.BotDifficulty, categoryIds, snapshot.TimerSeconds, snapshot.Mode, botDifficulties: botDiffs);
 
         // Khoi phuc danh sach doi choi
         var restoredParticipants = new List<Participant>(snapshot.Participants.Count);
@@ -559,8 +563,9 @@ public sealed class GameSession
 
         for (int b = 0; b < config.BotCount; b++)
         {
-            IBotDecisionStrategy strategy = botStrategyFactory.Create(config.BotDifficulty, balance);
-            participants.Add(new BotTeam($"bot_{b + 1}", $"Bot {b + 1} ({config.BotDifficulty})", strategy));
+            BotDifficulty diff = config.BotDifficulties[b];
+            IBotDecisionStrategy strategy = botStrategyFactory.Create(diff, balance);
+            participants.Add(new BotTeam($"bot_{b + 1}", $"Bot {b + 1} ({diff})", strategy));
         }
 
         return new PlayerScoreboard(participants, startingTurnIndex: config.StartingTurnIndex);

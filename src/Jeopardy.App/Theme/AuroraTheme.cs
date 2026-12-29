@@ -294,6 +294,34 @@ public static class AuroraTheme
             fadeTimer.Stop();
             fadeTimer.Dispose();
         };
+        form.Disposed += (_, _) =>
+        {
+            fadeTimer.Stop();
+            fadeTimer.Dispose();
+        };
+    }
+
+    // Xoa va giai phong tai nguyen GDI+ cho toan bo control con truoc khi Clear() (chong leak HFONT/HWND)
+    public static void ClearAndDispose(Control.ControlCollection controls)
+    {
+        while (controls.Count > 0)
+        {
+            Control child = controls[controls.Count - 1];
+            controls.RemoveAt(controls.Count - 1);
+            child.Dispose();
+        }
+    }
+
+    // Cho async co ho tro tam dung (dung chung cho FrmGameBoard va FrmQuestionModal - DRY)
+    public static async Task DelayWithPauseAsync(int totalMs, Func<bool> isPaused, CancellationToken ct)
+    {
+        int remaining = totalMs;
+        while (remaining > 0)
+        {
+            await Task.Delay(100, ct);
+            if (!isPaused())
+                remaining -= 100;
+        }
     }
 
     public static void DisposeResources()
@@ -308,5 +336,6 @@ public static class AuroraTheme
         _fontCollection = null;
         _displayFamily = null;
         _initialized = false;
+        CategoryDoodleRenderer.DisposeCache();
     }
 }

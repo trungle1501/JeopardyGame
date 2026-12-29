@@ -6,18 +6,18 @@ using Jeopardy.Core.Exceptions;
 using Jeopardy.Data.Repositories;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
-namespace Jeopardy.Core.Tests;
+namespace Jeopardy.Core.Tests.Integration;
 
-// Bo Integration & Regression Tests: Save/Load Round-Trip, File hong, 2 Slot ghi de cu nhat, Top 3 HighScore, Observer & Softlock
+// Tang 2: Integration Tests — Save/Load Round-Trip, Tep hong/thieu truong, Custom Balance JSON, QuestionBank JSON & Top 3 HighScore
 [TestClass]
-public sealed class IntegrationAndRegressionTests
+public sealed class PersistenceAndDataIntegrationTests
 {
     private string _tempDir = string.Empty;
 
     [TestInitialize]
     public void Setup()
     {
-        _tempDir = Path.Combine(Path.GetTempPath(), $"JeopardyTests_{Guid.NewGuid():N}");
+        _tempDir = Path.Combine(Path.GetTempPath(), $"JeopardyIntTests_{Guid.NewGuid():N}");
         Directory.CreateDirectory(_tempDir);
     }
 
@@ -49,7 +49,6 @@ public sealed class IntegrationAndRegressionTests
         var expectedScores = session.Scoreboard.Participants.Select(p => (p.Id, p.Score, p.IsEliminated, p.IsSkipNextTurn)).ToList();
 
         var storage = new JsonSaveStorage(_tempDir, maxSlots: 2);
-
         storage.SaveSession(session.CreateSnapshot(), preferredSlot: 1);
         SessionSnapshot loadedSnap = storage.LoadSession(1);
         GameSession restored = GameSession.RestoreFromSnapshot(loadedSnap, balance, bank, new FakeRandomProvider(), new TileEffectFactory(), new BotStrategyFactory());
@@ -108,15 +107,21 @@ public sealed class IntegrationAndRegressionTests
     }
 
     [TestMethod]
-    public void IT03_CorruptedSaveFile_ThrowsSaveCorruptedExceptionSafely()
+    public void IT03_CorruptedSaveFixtures_SyntaxAndMissingFields_ThrowSaveCorruptedException()
     {
         var storage = new JsonSaveStorage(_tempDir, maxSlots: 2);
-        string corruptedPath = Path.Combine(_tempDir, "save_slot_1.json");
-        File.WriteAllText(corruptedPath, "{ THIS IS NOT VALID JSON ::: !!!");
+        string syntaxFixture = Path.Combine(AppContext.BaseDirectory, "TestData", "corrupt_save_syntax.json");
+        string missingFixture = Path.Combine(AppContext.BaseDirectory, "TestData", "corrupt_save_missing_fields.json");
+
+        File.Copy(syntaxFixture, Path.Combine(_tempDir, "save_slot_1.json"), overwrite: true);
+        File.Copy(missingFixture, Path.Combine(_tempDir, "save_slot_2.json"), overwrite: true);
 
         Assert.ThrowsException<SaveCorruptedException>(() => storage.LoadSession(1));
+        Assert.ThrowsException<SaveCorruptedException>(() => storage.LoadSession(2));
+
         var slots = storage.ListSlots();
         StringAssert.Contains(slots[0].SummaryText, "Corrupted");
+        StringAssert.Contains(slots[1].SummaryText, "Corrupted");
     }
 
     [TestMethod]
@@ -159,11 +164,12 @@ public sealed class IntegrationAndRegressionTests
         Assert.AreEqual(300, balance.MaxBonusOrPenalty);
         Assert.AreEqual(200, balance.ReattemptScoreGapThreshold);
 
-        // Kiem tra tat ca 200 cau hoi deu co 4 dap an dang Jeopardy ("What is...? / Who is...? / Where is...?")
+        var seenIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         foreach (var pack in bank.GetAllCategories())
         {
             foreach (var q in pack.Questions)
             {
+                Assert.IsTrue(seenIds.Add(q.Id), $"Duplicate question id '{q.Id}' found.");
                 foreach (var opt in q.Options)
                 {
                     bool validPrefix = opt.StartsWith("What ", StringComparison.OrdinalIgnoreCase)
@@ -176,40 +182,97 @@ public sealed class IntegrationAndRegressionTests
     }
 
     [TestMethod]
-    public void REG01_AllActiveTeamsMarkedSkipTurn_NeverInfiniteLoopsInAdvanceTurn()
+    public void IT06_SaveLoadRoundTrip_RestoresReattemptPhaseExactly()
     {
-        var t1 = new HumanTeam("t1", "Alpha");
-        var t2 = new HumanTeam("t2", "Beta");
-        t1.MarkSkipNextTurn();
-        t2.MarkSkipNextTurn();
-        var board = new PlayerScoreboard(new Participant[] { t1, t2 }, startingTurnIndex: 0);
+        var bank = TestBankBuilder.CreateSampleBank();
+        var plainBalance = new BalanceSettings(
+            5, 5, new[] { 100, 200, 300, 400, 500 }, false, 100, 300, 200, 2, 3, 3, 50,
+            new Dictionary<BotDifficulty, double> { [BotDifficulty.Easy] = 0.6, [BotDifficulty.Medium] = 0.7, [BotDifficulty.Hard] = 0.9 },
+            new Dictionary<TileEffectType, int>(),
+            new Dictionary<TileEffectType, int>());
+        var config = new GameConfig(new[] { "Alpha", "Beta" }, 0, BotDifficulty.Medium, TestBankBuilder.DefaultFiveCategories, 30, GameMode.Chaos);
+        var session = new GameSession(config, plainBalance, bank, new FakeRandomProvider(), new TileEffectFactory(), new BotStrategyFactory());
 
-        var skipped = board.AdvanceToNextActiveTurn();
+        for (int c = 0; c < 5; c++)
+            for (int r = 0; r < 5; r++)
+            {
+                session.SelectTile(c, r);
+                bool a = c == 0 && r == 0 && session.Scoreboard.CurrentTeam.Name == "Alpha";
+                session.SubmitAnswer(a ? 1 : 0);
+            }
 
-        Assert.IsNotNull(board.CurrentTeam);
-        Assert.IsFalse(board.CurrentTeam.IsEliminated);
-        Assert.IsTrue(skipped.Count >= 1);
+        Assert.AreEqual(RoundPhase.Reattempt, session.CurrentPhase);
+        var storage = new JsonSaveStorage(_tempDir, maxSlots: 2);
+        storage.SaveSession(session.CreateSnapshot(), preferredSlot: 1);
+
+        var loaded = GameSession.RestoreFromSnapshot(storage.LoadSession(1), plainBalance, bank, new FakeRandomProvider(), new TileEffectFactory(), new BotStrategyFactory());
+        Assert.AreEqual(RoundPhase.Reattempt, loaded.CurrentPhase);
+        Assert.AreEqual(session.ActiveReattemptQuestion!.Id, loaded.ActiveReattemptQuestion!.Id);
+        Assert.IsTrue(loaded.ReattemptTriggered);
     }
 
     [TestMethod]
-    public void REG02_ObserverUnsubscribe_DoesNotTriggerDisposedSubscriberOrNullRef()
+    public void IT07_CustomBalanceFixture_LoadsModifiedParametersWithoutRecompile()
     {
-        var bank = TestBankBuilder.CreateSampleBank();
-        var cfg = new GameConfig(new[] { "Alpha", "Beta" }, 0, BotDifficulty.Easy, TestBankBuilder.DefaultFiveCategories, 0, GameMode.Classic);
-        var session = new GameSession(cfg, BalanceSettings.CreateDefault(), bank, new FakeRandomProvider(), new TileEffectFactory(), new BotStrategyFactory());
+        string path = Path.Combine(AppContext.BaseDirectory, "TestData", "valid_balance_custom.json");
+        var balance = new JsonBalanceConfigLoader(path).LoadBalanceSettings();
 
-        int callCount = 0;
-        Action handler = () => callCount++;
-        session.OnBoardUpdated += handler;
+        Assert.AreEqual(250, balance.MaxBonusOrPenalty);
+        Assert.AreEqual(150, balance.ReattemptScoreGapThreshold);
+        Assert.AreEqual(0.55, balance.GetBotAccuracy(BotDifficulty.Easy));
+        Assert.AreEqual(0.72, balance.GetBotAccuracy(BotDifficulty.Medium));
+        Assert.AreEqual(0.88, balance.GetBotAccuracy(BotDifficulty.Hard));
+        Assert.AreEqual(4, balance.BgmLoopDelaySeconds);
+        Assert.AreEqual(40, balance.DefaultAudioVolume);
+    }
 
-        session.SelectTile(0, 0);
-        session.SubmitAnswer(1);
-        Assert.AreEqual(1, callCount);
+    [TestMethod]
+    public void IT08_CorruptAndInvalidBalanceFixtures_ThrowInvalidGameConfigException()
+    {
+        string syntaxPath = Path.Combine(AppContext.BaseDirectory, "TestData", "corrupt_balance_syntax.json");
+        string invalidPath = Path.Combine(AppContext.BaseDirectory, "TestData", "invalid_balance_values.json");
 
-        session.OnBoardUpdated -= handler;
-        session.SelectTile(0, 1);
-        session.SubmitAnswer(1);
-        Assert.AreEqual(1, callCount);
+        Assert.ThrowsException<InvalidGameConfigException>(() => new JsonBalanceConfigLoader(syntaxPath).LoadBalanceSettings());
+        Assert.ThrowsException<InvalidGameConfigException>(() => new JsonBalanceConfigLoader(invalidPath).LoadBalanceSettings());
+    }
+
+    [TestMethod]
+    public void IT09_InvalidQuestionPackFixture_ThrowsInvalidQuestionBankException()
+    {
+        string qDir = Path.Combine(_tempDir, "questions_bad");
+        Directory.CreateDirectory(qDir);
+        string fixture = Path.Combine(AppContext.BaseDirectory, "TestData", "invalid_questions_pack.json");
+        for (int i = 1; i <= 5; i++)
+            File.Copy(fixture, Path.Combine(qDir, $"bad_{i}.json"));
+
+        Assert.ThrowsException<InvalidQuestionBankException>(() => new JsonQuestionBankLoader(qDir).LoadQuestionBank());
+    }
+
+    [TestMethod]
+    public void IT10_SaveFileWithNullTilesArray_HandledSafelyByListSlotsWithoutCrash()
+    {
+        string payload = """
+        {
+          "SchemaVersion": 1,
+          "Mode": "Classic",
+          "Participants": [
+            { "Id": "1", "Name": "A", "IsBot": false },
+            { "Id": "2", "Name": "B", "IsBot": false }
+          ],
+          "Columns": [
+            { "ColumnIndex": 0, "CategoryId": "c1", "Tiles": null },
+            { "ColumnIndex": 1, "CategoryId": "c2", "Tiles": null },
+            { "ColumnIndex": 2, "CategoryId": "c3", "Tiles": null },
+            { "ColumnIndex": 3, "CategoryId": "c4", "Tiles": null },
+            { "ColumnIndex": 4, "CategoryId": "c5", "Tiles": null }
+          ]
+        }
+        """;
+        File.WriteAllText(Path.Combine(_tempDir, "save_slot_1.json"), payload);
+
+        var storage = new JsonSaveStorage(_tempDir, maxSlots: 2);
+        Assert.ThrowsException<SaveCorruptedException>(() => storage.LoadSession(1));
+        StringAssert.Contains(storage.ListSlots()[0].SummaryText, "Corrupted");
     }
 
     private static string? FindProjectRoot()

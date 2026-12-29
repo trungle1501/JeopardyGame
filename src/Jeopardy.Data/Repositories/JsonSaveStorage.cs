@@ -72,22 +72,8 @@ public sealed class JsonSaveStorage : ISaveStorage
             : ResolveTargetSlotForAutoSave();
 
         string finalPath = GetSlotFilePath(targetSlot);
-        string tempPath = finalPath + ".tmp";
-
-        try
-        {
-            string json = JsonSerializer.Serialize(snapshot, JsonOptions);
-            File.WriteAllText(tempPath, json);
-            File.Move(tempPath, finalPath, overwrite: true);
-        }
-        catch (Exception ex)
-        {
-            if (File.Exists(tempPath))
-            {
-                File.Delete(tempPath);
-            }
-            throw new SaveCorruptedException($"Could not save session to slot {targetSlot}: {ex.Message}", ex);
-        }
+        string json = JsonSerializer.Serialize(snapshot, JsonOptions);
+        AtomicJsonFileWriter.Write(finalPath, json, $"session slot {targetSlot}");
     }
 
     // Tai phien choi tu slot chi dinh va nem SaveCorruptedException neu tep hong
@@ -167,6 +153,10 @@ public sealed class JsonSaveStorage : ISaveStorage
 
             if (snapshot.Participants.Count < 2 || snapshot.Columns.Count != 5)
                 throw new SaveCorruptedException($"Save file '{Path.GetFileName(path)}' failed structural validation.");
+            if (snapshot.Participants.Any(p => p == null))
+                throw new SaveCorruptedException($"Save file '{Path.GetFileName(path)}' contains a null participant entry.");
+            if (snapshot.Columns.Any(c => c == null || c.Tiles == null || c.Tiles.Count != 5 || c.Tiles.Any(t => t == null)))
+                throw new SaveCorruptedException($"Save file '{Path.GetFileName(path)}' contains invalid column or tile data.");
 
             return snapshot;
         }

@@ -94,10 +94,8 @@ public sealed class JsonHighScoreRepository : IHighScoreRepository
             })
             .ToList();
 
-        string tempPath = _filePath + ".tmp";
         string json = JsonSerializer.Serialize(topRecords, JsonOptions);
-        File.WriteAllText(tempPath, json);
-        File.Move(tempPath, _filePath, overwrite: true);
+        AtomicJsonFileWriter.Write(_filePath, json, "high scores");
     }
 
     public void ClearAll()

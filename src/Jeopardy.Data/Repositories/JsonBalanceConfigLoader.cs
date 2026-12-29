@@ -1,5 +1,4 @@
 using System.Text.Json;
-using System.Text.Json.Serialization;
 using Jeopardy.Core.Entities;
 using Jeopardy.Core.Exceptions;
 using Jeopardy.Core.Interfaces;
@@ -13,8 +12,7 @@ public sealed class JsonBalanceConfigLoader : IBalanceConfigLoader
 
     private static readonly JsonSerializerOptions JsonOptions = new()
     {
-        PropertyNameCaseInsensitive = true,
-        Converters = { new JsonStringEnumConverter() }
+        PropertyNameCaseInsensitive = true
     };
 
     public JsonBalanceConfigLoader(string configPath)

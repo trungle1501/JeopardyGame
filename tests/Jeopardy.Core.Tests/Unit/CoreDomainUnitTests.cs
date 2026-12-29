@@ -7,9 +7,9 @@ using Jeopardy.Core.Interfaces;
 using Jeopardy.Data.Services;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
-namespace Jeopardy.Core.Tests;
+namespace Jeopardy.Core.Tests.Unit;
 
-// Bo Unit Test thuan C# (Headless, 0% WinForms) phu EP, BVA, State Guard, Strategy/OCP va Thuat toan
+// Tang 1: Unit Tests thuan C# (Headless, 0% WinForms) phu EP, BVA, Bat bien mien, Strategy/OCP va Thuat toan
 [TestClass]
 public sealed class CoreDomainUnitTests
 {
@@ -39,18 +39,48 @@ public sealed class CoreDomainUnitTests
             new GameConfig(new[] { "T1", "T2", "T3" }, botCount: 2, BotDifficulty.Hard, TestBankBuilder.DefaultFiveCategories, 15, GameMode.Chaos));
     }
 
+    [DataTestMethod]
+    [DataRow(1, 3)]
+    [DataRow(2, 2)]
+    [DataRow(4, 0)]
+    public void TC22_GameConfig_ValidFourTeamCombinations_Succeed(int humans, int bots)
+    {
+        string[] names = Enumerable.Range(1, humans).Select(i => $"Team {i}").ToArray();
+        var config = new GameConfig(names, bots, BotDifficulty.Medium, TestBankBuilder.DefaultFiveCategories, 30, GameMode.Chaos);
+        Assert.AreEqual(4, config.TotalParticipants);
+    }
+
+    [TestMethod]
+    public void TC23_GameConfig_WrongCategoryCount_ThrowsInvalidGameConfigException()
+    {
+        Assert.ThrowsException<InvalidGameConfigException>(() =>
+            new GameConfig(new[] { "T1", "T2" }, 0, BotDifficulty.Easy, new[] { "cat_1", "cat_2", "cat_3" }, 30, GameMode.Classic));
+    }
+
     // === 2. SCORE CEILING ARITHMETIC & SPECIAL TILE EFFECTS (BVA + MUTATION KILLER) ===
 
     [DataTestMethod]
-    [DataRow(105, 2, 53)]   // 52.5 -> Ceiling = 53 (khac Floor = 52)
-    [DataRow(101, 2, 51)]   // 50.5 -> Ceiling = 51
-    [DataRow(-105, 2, -52)] // -52.5 -> Ceiling = -52 (khac Floor = -53)
-    [DataRow(200, 2, 100)]  // Chia het = 100
+    [DataRow(105, 2, 53)]
+    [DataRow(101, 2, 51)]
+    [DataRow(-105, 2, -52)]
+    [DataRow(-101, 2, -50)]
+    [DataRow(200, 2, 100)]
+    [DataRow(0, 2, 0)]
     public void TC04_ScoreCalculator_DivideCeiling_AlwaysRoundsTowardPositiveInfinity(int score, int divisor, int expected)
     {
         int actual = ScoreCalculator.DivideCeiling(score, divisor);
-
         Assert.AreEqual(expected, actual);
+    }
+
+    [TestMethod]
+    public void TC24_ScoreCalculator_DivideByZero_AndMultiplyCeiling_AndClamp()
+    {
+        Assert.ThrowsException<DivideByZeroException>(() => ScoreCalculator.DivideCeiling(100, 0m));
+        Assert.AreEqual(151, ScoreCalculator.MultiplyCeiling(100, 1.501m));
+        Assert.AreEqual(-150, ScoreCalculator.MultiplyCeiling(-100, 1.501m));
+        Assert.AreEqual(300, ScoreCalculator.ClampBonusOrPenalty(450, 300));
+        Assert.AreEqual(-300, ScoreCalculator.ClampBonusOrPenalty(-999, 300));
+        Assert.AreEqual(175, ScoreCalculator.ClampBonusOrPenalty(175, 300));
     }
 
     [TestMethod]
@@ -83,7 +113,6 @@ public sealed class CoreDomainUnitTests
 
         effect.Apply(team, basePointValue: 200, isCorrect: false, BalanceSettings.CreateDefault(), new FakeRandomProvider());
 
-        // 255 / 2 = 127.5 -> Ceiling = 128
         Assert.AreEqual(128, team.Score);
     }
 
@@ -96,8 +125,8 @@ public sealed class CoreDomainUnitTests
         var effect = new LoseTurnEffect();
 
         var outcome = effect.Apply(t1, basePointValue: 200, isCorrect: false, BalanceSettings.CreateDefault(), new FakeRandomProvider());
-        scoreboard.AdvanceToNextActiveTurn(); // -> Beta
-        var skipped = scoreboard.AdvanceToNextActiveTurn(); // Alpha bi bo luot -> quay lai Beta
+        scoreboard.AdvanceToNextActiveTurn();
+        var skipped = scoreboard.AdvanceToNextActiveTurn();
 
         Assert.IsTrue(outcome.TeamLostNextTurn);
         CollectionAssert.Contains(skipped.ToList(), "Alpha");
@@ -129,7 +158,17 @@ public sealed class CoreDomainUnitTests
         Assert.IsTrue(team.IsEliminated);
     }
 
-    // === 3. BOT AI PROBABILITY CALIBRATION & STRATEGY (BVA + STATISTICAL) ===
+    [TestMethod]
+    public void TC25_ParticipantInvariant_EliminatedTeamIgnoresSubsequentScoreDeltas()
+    {
+        var team = new HumanTeam("t1", "Alpha", initialScore: 400);
+        team.Eliminate();
+        team.ApplyScoreDelta(500);
+        Assert.AreEqual(400, team.Score);
+        Assert.IsTrue(team.IsEliminated);
+    }
+
+    // === 3. BOT AI PROBABILITY CALIBRATION & STRATEGY (BVA + HEURISTICS) ===
 
     [DataTestMethod]
     [DataRow(BotDifficulty.Easy, 0.599, true)]
@@ -174,6 +213,25 @@ public sealed class CoreDomainUnitTests
                 empirical >= expectedRate - 0.03 && empirical <= expectedRate + 0.03,
                 $"Expected {diff} empirical accuracy near {expectedRate:P0}, got {empirical:P2}");
         }
+    }
+
+    [TestMethod]
+    public void TC26_HardBotStrategy_TrailingHuntsHighPoints_LeadingPlaysSafeMidRange()
+    {
+        var balance = BalanceSettings.CreateDefault();
+        var session = CreateClassicSession(new[] { "Human" }, botCount: 1);
+        var human = session.Scoreboard.Participants[0];
+        var bot = (BotTeam)session.Scoreboard.Participants[1];
+        var hardStrat = new BotStrategyFactory().Create(BotDifficulty.Hard, balance);
+        var rng = new FakeRandomProvider(defaultInt: 0);
+
+        human.ApplyScoreDelta(1000);
+        BoardTile trailingPick = hardStrat.ChooseTile(bot, session.Columns, session.Scoreboard, rng);
+        Assert.IsTrue(trailingPick.PointValue >= 400, $"Trailing Hard Bot should pick >=400, got {trailingPick.PointValue}");
+
+        bot.ApplyScoreDelta(2000);
+        BoardTile leadingPick = hardStrat.ChooseTile(bot, session.Columns, session.Scoreboard, rng);
+        Assert.IsTrue(leadingPick.PointValue is >= 300 and <= 400, $"Leading Hard Bot should pick 300..400, got {leadingPick.PointValue}");
     }
 
     // === 4. STATE MACHINE GUARDS, DEATH WARNING & REATTEMPT TIE-BREAKER ===
@@ -230,7 +288,6 @@ public sealed class CoreDomainUnitTests
         var config = new GameConfig(new[] { "Alpha", "Beta" }, 0, BotDifficulty.Medium, TestBankBuilder.DefaultFiveCategories, 0, GameMode.Chaos);
         var session = new GameSession(config, plainBalance, TestBankBuilder.CreateSampleBank(), new FakeRandomProvider(), new TileEffectFactory(), new BotStrategyFactory());
 
-        // Alpha = 400 (o (0,0)=100 va (0,2)=300 deu roi vao luot chan cua Alpha); Beta = 200 (o (0,1)=200 roi vao luot le cua Beta) -> gap = 200
         for (int c = 0; c < 5; c++)
         {
             for (int r = 0; r < 5; r++)
@@ -261,15 +318,14 @@ public sealed class CoreDomainUnitTests
         var config = new GameConfig(new[] { "Alpha", "Beta" }, 0, BotDifficulty.Medium, TestBankBuilder.DefaultFiveCategories, 0, GameMode.Chaos);
         var session = new GameSession(config, plainBalance, TestBankBuilder.CreateSampleBank(), new FakeRandomProvider(), new TileEffectFactory(), new BotStrategyFactory());
 
-        // Thu tu chon 25 o dung 100% sao cho Alpha = 3800, Beta = 3700 (hieu = 100 <= 200)
         var order = new List<(int c, int r)>();
-        for (int c = 0; c < 5; c++) order.Add((c, 4)); // A:+1500, B:+1000
-        for (int c = 0; c < 5; c++) order.Add((c, 3)); // A:+800,  B:+1200 -> 2300 vs 2200
-        order.Add((0, 1));                             // A:+200 -> 2500
-        order.Add((0, 2));                             // B:+300 -> 2500
-        for (int c = 1; c < 5; c++) order.Add((c, 2)); // A:+600,  B:+600  -> 3100 vs 3100
-        for (int c = 1; c < 5; c++) order.Add((c, 1)); // A:+400,  B:+400  -> 3500 vs 3500
-        for (int c = 0; c < 5; c++) order.Add((c, 0)); // A:+300,  B:+200  -> 3800 vs 3700 (gap = 100!)
+        for (int c = 0; c < 5; c++) order.Add((c, 4));
+        for (int c = 0; c < 5; c++) order.Add((c, 3));
+        order.Add((0, 1));
+        order.Add((0, 2));
+        for (int c = 1; c < 5; c++) order.Add((c, 2));
+        for (int c = 1; c < 5; c++) order.Add((c, 1));
+        for (int c = 0; c < 5; c++) order.Add((c, 0));
 
         foreach (var (c, r) in order)
         {
@@ -308,7 +364,7 @@ public sealed class CoreDomainUnitTests
         Assert.AreEqual(RoundPhase.Finished, session.CurrentPhase);
     }
 
-    // === 5. LIVE OCP EXTENSION VERIFICATION (0 EDITS TO CORE ENGINE) ===
+    // === 5. LIVE OCP EXTENSION & EAGER DOMAIN VALIDATION ===
 
     [TestMethod]
     public void TC19_LiveOcpExtension_RegisteringCustomTileEffect_WorksWithoutModifyingGameSession()
@@ -363,19 +419,28 @@ public sealed class CoreDomainUnitTests
         var config = new GameConfig(new[] { "Alpha", "Beta" }, 0, BotDifficulty.Medium, TestBankBuilder.DefaultFiveCategories, 0, GameMode.Classic);
         var session = new GameSession(config, plainBalance, TestBankBuilder.CreateSampleBank(), new FakeRandomProvider(), new TileEffectFactory(), new BotStrategyFactory());
 
-        // Choi het 25 o voi hieu diem = 100 <= 200 trong Classic Mode -> KHONG duoc mo Reattempt
         for (int c = 0; c < 5; c++)
         {
             for (int r = 0; r < 5; r++)
             {
                 session.SelectTile(c, r);
-                bool alphaScores = c == 0 && r == 0 && session.Scoreboard.CurrentTeam.Name == "Alpha"; // +100
+                bool alphaScores = c == 0 && r == 0 && session.Scoreboard.CurrentTeam.Name == "Alpha";
                 session.SubmitAnswer(alphaScores ? 1 : 0);
             }
         }
 
         Assert.IsFalse(session.ReattemptTriggered);
         Assert.AreEqual(RoundPhase.Finished, session.CurrentPhase);
+    }
+
+    [TestMethod]
+    public void TC27_CategoryPack_DuplicateQuestionIdsLeavingFewerThanFiveUnique_ThrowsEagerly()
+    {
+        var dupes = Enumerable.Range(0, 5)
+            .Select(i => new Question("dup_id", "c1", "Cat", $"Q{i}?", new[] { "A", "B", "C", "D" }, 0, 100))
+            .ToList();
+
+        Assert.ThrowsException<InvalidQuestionBankException>(() => new CategoryPack("c1", "Cat", dupes));
     }
 
     private sealed class FlatShieldBonusEffect : ITileEffect

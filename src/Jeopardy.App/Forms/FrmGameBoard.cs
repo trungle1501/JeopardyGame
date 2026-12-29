@@ -16,18 +16,27 @@ public sealed class FrmGameBoard : Form
     private readonly GameSession _session;
     private readonly CancellationTokenSource _botCts = new();
 
+    private readonly AuroraTableLayoutPanel _rootLayout;
     private readonly AuroraTableLayoutPanel _scoreboardPanel;
     private readonly AuroraTableLayoutPanel _boardGrid;
     private readonly Label _lblTurnBanner;
     private readonly Label _lblStatusToast;
+    private readonly NeonButton _btnPause;
     private readonly NeonButton _btnMute;
     private readonly NeonButton _btnFullscreen;
     private readonly NeonButton[,] _tileButtons = new NeonButton[5, 5];
+    private readonly PauseOverlayControl _pauseOverlay;
+    private readonly Font _tileValueFont = AuroraTheme.CreateDisplayFont(18f);
+    private readonly Font _tileClaimedFont = AuroraTheme.CreateBodyFont(9.5f, FontStyle.Bold);
 
     private bool _isFullscreen;
+    private bool _isPaused;
     private bool _exitingToStart;
     private bool _botBusy;
     private bool _podiumShown;
+    private bool _pendingReattempt;
+    private Participant? _pendingReattemptContender;
+    private IReadOnlyList<Participant>? _pendingFinishStandings;
     private bool _disposed;
 
     public bool ReplaySameConfigRequested { get; private set; }
@@ -67,6 +76,7 @@ public sealed class FrmGameBoard : Form
             Padding = new Padding(22, 14, 22, 14),
             BackColor = Color.Transparent
         };
+        _rootLayout = root;
         root.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100f));
         root.RowStyles.Add(new RowStyle(SizeType.Absolute, 58f));
         root.RowStyles.Add(new RowStyle(SizeType.Absolute, 102f));
@@ -77,15 +87,16 @@ public sealed class FrmGameBoard : Form
         var topHud = new AuroraTableLayoutPanel
         {
             Dock = DockStyle.Fill,
-            ColumnCount = 4,
+            ColumnCount = 5,
             RowCount = 1,
             BackColor = Color.Transparent
         };
         topHud.RowStyles.Add(new RowStyle(SizeType.Percent, 100f));
-        topHud.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 174f));
-        topHud.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100f));
         topHud.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 166f));
-        topHud.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 256f));
+        topHud.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100f));
+        topHud.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 134f));
+        topHud.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 150f));
+        topHud.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 240f));
 
         var btnEndGame = new NeonButton
         {
@@ -107,11 +118,23 @@ public sealed class FrmGameBoard : Form
             ContentAlignment.MiddleCenter);
         topHud.Controls.Add(_lblTurnBanner, 1, 0);
 
+        _btnPause = new NeonButton
+        {
+            Text = "PAUSE (P)",
+            Dock = DockStyle.Fill,
+            Margin = new Padding(6, 4, 4, 4),
+            SurfaceBackColor = AuroraTheme.CanvasDark,
+            SingleLineFit = true,
+            Font = AuroraTheme.CreateDisplayFont(10f)
+        };
+        _btnPause.Click += (_, _) => TogglePause();
+        topHud.Controls.Add(_btnPause, 2, 0);
+
         _btnMute = new NeonButton
         {
             Text = _controller.Audio.IsMuted ? "UNMUTE" : "MUTE SFX",
             Dock = DockStyle.Fill,
-            Margin = new Padding(8, 4, 6, 4),
+            Margin = new Padding(4, 4, 4, 4),
             SurfaceBackColor = AuroraTheme.CanvasDark,
             SingleLineFit = true,
             Font = AuroraTheme.CreateDisplayFont(10f),
@@ -124,7 +147,7 @@ public sealed class FrmGameBoard : Form
             _btnMute.Text = next ? "UNMUTE" : "MUTE SFX";
             _btnMute.IsSelected = next;
         };
-        topHud.Controls.Add(_btnMute, 2, 0);
+        topHud.Controls.Add(_btnMute, 3, 0);
 
         _btnFullscreen = new NeonButton
         {
@@ -137,7 +160,7 @@ public sealed class FrmGameBoard : Form
             IsSelected = _isFullscreen
         };
         _btnFullscreen.Click += (_, _) => ToggleFullscreenMode();
-        topHud.Controls.Add(_btnFullscreen, 3, 0);
+        topHud.Controls.Add(_btnFullscreen, 4, 0);
         root.Controls.Add(topHud, 0, 0);
 
         // === ROW 1: SCOREBOARD STRIP ===
@@ -232,6 +255,11 @@ public sealed class FrmGameBoard : Form
 
         Controls.Add(root);
 
+        _pauseOverlay = new PauseOverlayControl();
+        _pauseOverlay.ResumeRequested += (_, _) => SetPaused(false);
+        Controls.Add(_pauseOverlay);
+        _pauseOverlay.BringToFront();
+
         _session.OnBoardUpdated += HandleBoardUpdated;
         _session.OnScoreboardUpdated += HandleScoreboardUpdated;
         _session.OnTurnResolved += HandleTurnResolved;
@@ -240,6 +268,18 @@ public sealed class FrmGameBoard : Form
 
         KeyDown += (_, e) =>
         {
+            if (e.KeyCode == Keys.P)
+            {
+                TogglePause();
+                e.Handled = true;
+                return;
+            }
+            if (_isPaused && (e.KeyCode is Keys.Enter or Keys.Space))
+            {
+                SetPaused(false);
+                e.Handled = true;
+                return;
+            }
             if (e.KeyCode == Keys.F11 || (e.KeyCode == Keys.Escape && _isFullscreen))
             {
                 ToggleFullscreenMode();
@@ -283,9 +323,31 @@ public sealed class FrmGameBoard : Form
         TriggerBotTurnIfNeeded();
     }
 
+    private void TogglePause() => SetPaused(!_isPaused);
+
+    private void SetPaused(bool paused)
+    {
+        if (_exitingToStart || IsDisposed || _isPaused == paused) return;
+        _isPaused = paused;
+        _btnPause.IsSelected = paused;
+        _btnPause.Text = paused ? "RESUME (P)" : "PAUSE (P)";
+
+        if (paused)
+        {
+            _pauseOverlay.ShowPaused(this, _rootLayout);
+        }
+        else
+        {
+            _pauseOverlay.HidePaused();
+        }
+    }
+
+    private Task DelayWithPauseAsync(int totalMs, CancellationToken ct) =>
+        AuroraTheme.DelayWithPauseAsync(totalMs, () => _isPaused, ct);
+
     private void HandleHumanTileClick(int col, int row)
     {
-        if (_exitingToStart || _botBusy) return;
+        if (_exitingToStart || _botBusy || _isPaused) return;
         if (_session.CurrentPhase != RoundPhase.SelectingTile) return;
         if (_session.Scoreboard.CurrentTeam.IsBot) return;
 
@@ -316,6 +378,34 @@ public sealed class FrmGameBoard : Form
 
         RefreshAllUi();
 
+        // Xu ly chuyen sang Reattempt hoac Podium SAU KHI modal cau hoi da dong han (tranh long 2 modal)
+        if (_pendingReattempt && !_exitingToStart && !IsDisposed)
+        {
+            _pendingReattempt = false;
+            Participant? contender = _pendingReattemptContender;
+            _pendingReattemptContender = null;
+            if (contender != null)
+            {
+                MessageBox.Show(
+                    this,
+                    $"Top 2 teams are within {_session.Balance.ReattemptScoreGapThreshold} points!\n\nREATTEMPT TIE-BREAKER!\n{contender.Name} gets one decisive shot (+300 / -150 pts)!",
+                    "TIE-BREAKER REATTEMPT",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+                OpenQuestionModal(isReattempt: true);
+                return;
+            }
+        }
+
+        if (_pendingFinishStandings != null && !_exitingToStart && !IsDisposed && !_podiumShown)
+        {
+            _podiumShown = true;
+            var standings = _pendingFinishStandings;
+            _pendingFinishStandings = null;
+            ShowPodiumScreen(standings);
+            return;
+        }
+
         if (!_exitingToStart && _session.CurrentPhase == RoundPhase.SelectingTile)
         {
             TriggerBotTurnIfNeeded();
@@ -336,7 +426,7 @@ public sealed class FrmGameBoard : Form
 
         try
         {
-            await Task.Delay(1400, _botCts.Token);
+            await DelayWithPauseAsync(1400, _botCts.Token);
             if (_exitingToStart || IsDisposed || _session.CurrentPhase != RoundPhase.SelectingTile)
                 return;
 
@@ -345,7 +435,7 @@ public sealed class FrmGameBoard : Form
             _lblStatusToast.Text = $"{_session.Scoreboard.CurrentTeam.Name} picked {_session.Columns[chosen.ColumnIndex].CategoryName} for ${chosen.PointValue}!";
             _lblStatusToast.ForeColor = AuroraTheme.GoldAccent;
 
-            await Task.Delay(900, _botCts.Token);
+            await DelayWithPauseAsync(900, _botCts.Token);
             if (_exitingToStart || IsDisposed)
                 return;
 
@@ -396,28 +486,14 @@ public sealed class FrmGameBoard : Form
     private void HandleReattemptStarted(Question question, Participant contender)
     {
         if (IsDisposed || _exitingToStart) return;
-        if (InvokeRequired) { BeginInvoke(() => HandleReattemptStarted(question, contender)); return; }
-
-        BeginInvoke(() =>
-        {
-            if (_exitingToStart || IsDisposed) return;
-            MessageBox.Show(
-                this,
-                $"Top 2 teams are within {_session.Balance.ReattemptScoreGapThreshold} points!\n\nREATTEMPT TIE-BREAKER!\n{contender.Name} gets one decisive shot (+300 / -150 pts)!",
-                "TIE-BREAKER REATTEMPT",
-                MessageBoxButtons.OK,
-                MessageBoxIcon.Information);
-            OpenQuestionModal(isReattempt: true);
-        });
+        _pendingReattempt = true;
+        _pendingReattemptContender = contender;
     }
 
     private void HandleGameFinished(IReadOnlyList<Participant> rankedStandings)
     {
         if (IsDisposed || _exitingToStart || _podiumShown) return;
-        if (InvokeRequired) { BeginInvoke(() => HandleGameFinished(rankedStandings)); return; }
-
-        _podiumShown = true;
-        BeginInvoke(() => ShowPodiumScreen(rankedStandings));
+        _pendingFinishStandings = rankedStandings;
     }
 
     private void ShowPodiumScreen(IReadOnlyList<Participant> rankedStandings)
@@ -470,6 +546,7 @@ public sealed class FrmGameBoard : Form
             }
         }
 
+        _session.EndSessionEarly();
         _exitingToStart = true;
         Close();
     }
@@ -554,7 +631,7 @@ public sealed class FrmGameBoard : Form
     private void RefreshScoreboardCards()
     {
         _scoreboardPanel.SuspendLayout();
-        _scoreboardPanel.Controls.Clear();
+        AuroraTheme.ClearAndDispose(_scoreboardPanel.Controls);
 
         Participant active = _session.Scoreboard.CurrentTeam;
         _lblTurnBanner.Text = _session.CurrentPhase == RoundPhase.Finished
@@ -634,7 +711,7 @@ public sealed class FrmGameBoard : Form
                         string mark = tile.WasAnsweredIncorrectly ? "✗" : "✓";
                         string sign = tile.LastScoreDelta >= 0 ? "+" : "";
                         btn.Text = $"{mark} {tile.AnsweredByTeamName}\n{sign}{tile.LastScoreDelta:N0}";
-                        btn.Font = AuroraTheme.CreateBodyFont(9.5f, FontStyle.Bold);
+                        btn.Font = _tileClaimedFont;
                         btn.SingleLineFit = false;
                         btn.ClaimState = tile.WasAnsweredIncorrectly
                             ? TileClaimVisualState.ClaimedWrong
@@ -650,7 +727,7 @@ public sealed class FrmGameBoard : Form
                 {
                     btn.Enabled = canHumanClick;
                     btn.Text = $"${tile.PointValue}";
-                    btn.Font = AuroraTheme.CreateDisplayFont(18f);
+                    btn.Font = _tileValueFont;
                     btn.SingleLineFit = true;
                     btn.ClaimState = TileClaimVisualState.Available;
                 }
@@ -673,6 +750,8 @@ public sealed class FrmGameBoard : Form
             _disposed = true;
             _botCts.Cancel();
             _botCts.Dispose();
+            _tileValueFont.Dispose();
+            _tileClaimedFont.Dispose();
             UnsubscribeSessionEvents();
         }
         base.Dispose(disposing);

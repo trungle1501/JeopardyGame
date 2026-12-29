@@ -22,17 +22,22 @@ public sealed class FrmQuestionModal : Form
     private readonly Label _lblMeta;
     private readonly Label _lblEffectBadge;
     private readonly Label _lblTimer;
+    private readonly NeonButton _btnPause;
     private readonly Panel _timerBarTrack;
     private readonly Panel _timerBarFill;
     private readonly Label _lblQuestionPrompt;
     private readonly QuizizzOptionButton[] _optionButtons = new QuizizzOptionButton[4];
     private readonly Label _lblResultBanner;
     private readonly NeonButton _btnContinue;
+    private readonly PauseOverlayControl _pauseOverlay;
+    private readonly string _currentCategoryId;
+    private readonly string _currentCategoryName;
 
     private readonly System.Windows.Forms.Timer _countdownTimer;
     private int _remainingMs;
     private int _totalTimerMs;
     private bool _answered;
+    private bool _isPaused;
     private bool _allowDirectClose;
     private bool _disposed;
 
@@ -52,6 +57,12 @@ public sealed class FrmQuestionModal : Form
     {
         _session = session ?? throw new ArgumentNullException(nameof(session));
         _isReattempt = isReattempt;
+
+        Question activeQ = isReattempt
+            ? _session.ActiveReattemptQuestion!
+            : _session.ActiveTile!.Question;
+        _currentCategoryId = activeQ.CategoryId;
+        _currentCategoryName = activeQ.CategoryName;
 
         Text = isReattempt ? "REATTEMPT TIE-BREAKER!" : "JEOPARDY CLUE";
         FormBorderStyle = FormBorderStyle.Sizable;
@@ -76,25 +87,37 @@ public sealed class FrmQuestionModal : Form
             BackColor = Color.Transparent
         };
         _quizContainer.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100f));
-        _quizContainer.RowStyles.Add(new RowStyle(SizeType.Absolute, 44f));
+        _quizContainer.RowStyles.Add(new RowStyle(SizeType.Absolute, 48f));
         _quizContainer.RowStyles.Add(new RowStyle(SizeType.Absolute, 16f));
         _quizContainer.RowStyles.Add(new RowStyle(SizeType.Percent, 38f));
         _quizContainer.RowStyles.Add(new RowStyle(SizeType.Percent, 48f));
         _quizContainer.RowStyles.Add(new RowStyle(SizeType.Absolute, 72f));
 
-        // Row 0: Meta + Special Effect Badge + Timer
-        var headerRow = new AuroraTableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 3, RowCount = 1, BackColor = Color.Transparent };
+        // Row 0: Meta + Special Effect Badge + Timer + Pause
+        var headerRow = new AuroraTableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 4, RowCount = 1, BackColor = Color.Transparent };
         headerRow.RowStyles.Add(new RowStyle(SizeType.Percent, 100f));
-        headerRow.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 56f));
-        headerRow.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 28f));
-        headerRow.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 16f));
+        headerRow.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 48f));
+        headerRow.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 26f));
+        headerRow.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 14f));
+        headerRow.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 142f));
 
-        _lblMeta = AuroraTheme.CreateLabel(string.Empty, AuroraTheme.CreateDisplayFont(11.5f), AuroraTheme.NeonGreen, ContentAlignment.MiddleLeft);
-        _lblEffectBadge = AuroraTheme.CreateLabel(string.Empty, AuroraTheme.CreateDisplayFont(10.5f), AuroraTheme.GoldAccent, ContentAlignment.MiddleRight);
-        _lblTimer = AuroraTheme.CreateLabel(string.Empty, AuroraTheme.CreateDisplayFont(12.5f), AuroraTheme.TextPrimary, ContentAlignment.MiddleRight);
+        _lblMeta = AuroraTheme.CreateLabel(string.Empty, AuroraTheme.CreateDisplayFont(11f), AuroraTheme.NeonGreen, ContentAlignment.MiddleLeft);
+        _lblEffectBadge = AuroraTheme.CreateLabel(string.Empty, AuroraTheme.CreateDisplayFont(10f), AuroraTheme.GoldAccent, ContentAlignment.MiddleRight);
+        _lblTimer = AuroraTheme.CreateLabel(string.Empty, AuroraTheme.CreateDisplayFont(12f), AuroraTheme.TextPrimary, ContentAlignment.MiddleRight);
+        _btnPause = new NeonButton
+        {
+            Text = "PAUSE (P)",
+            Dock = DockStyle.Fill,
+            Margin = new Padding(12, 4, 0, 4),
+            SurfaceBackColor = AuroraTheme.CanvasDark,
+            SingleLineFit = true,
+            Font = AuroraTheme.CreateDisplayFont(9.5f)
+        };
+        _btnPause.Click += (_, _) => TogglePause();
         headerRow.Controls.Add(_lblMeta, 0, 0);
         headerRow.Controls.Add(_lblEffectBadge, 1, 0);
         headerRow.Controls.Add(_lblTimer, 2, 0);
+        headerRow.Controls.Add(_btnPause, 3, 0);
         _quizContainer.Controls.Add(headerRow, 0, 0);
 
         // Row 1: Progress Bar
@@ -199,6 +222,12 @@ public sealed class FrmQuestionModal : Form
         _deathWarningOverlay.Visible = false;
         Controls.Add(_deathWarningOverlay);
         _deathWarningOverlay.BringToFront();
+
+        // === LOP PHU KINH MO KHI PAUSE (chong nhin trom cau hoi) ===
+        _pauseOverlay = new PauseOverlayControl();
+        _pauseOverlay.ResumeRequested += (_, _) => SetPaused(false);
+        Controls.Add(_pauseOverlay);
+        _pauseOverlay.BringToFront();
 
         KeyDown += OnModalKeyDown;
         Load += OnModalLoad;
@@ -320,7 +349,7 @@ public sealed class FrmQuestionModal : Form
             {
                 try
                 {
-                    await Task.Delay(2100, _cts.Token);
+                    await DelayWithPauseAsync(2100, _cts.Token);
                     if (!IsDisposed && _session.CurrentPhase == RoundPhase.DeathWarning)
                         ProceedPastDeathWarning();
                 }
@@ -359,7 +388,7 @@ public sealed class FrmQuestionModal : Form
 
         try
         {
-            await Task.Delay(1250, _cts.Token);
+            await DelayWithPauseAsync(1250, _cts.Token);
         }
         catch (OperationCanceledException)
         {
@@ -438,14 +467,14 @@ public sealed class FrmQuestionModal : Form
 
             try
             {
-                await Task.Delay(2200, _cts.Token);
+                await DelayWithPauseAsync(2200, _cts.Token);
                 if (!IsDisposed && !_answered)
                 {
                     _countdownTimer.Stop();
                     TurnResolutionResult res = _session.SubmitAnswerForCurrentBot();
                     ShowResolutionFeedback(res, question.Options[res.CorrectOptionIndex]);
 
-                    await Task.Delay(2600, _cts.Token);
+                    await DelayWithPauseAsync(2600, _cts.Token);
                     if (!IsDisposed)
                     {
                         _allowDirectClose = true;
@@ -466,21 +495,52 @@ public sealed class FrmQuestionModal : Form
         }
     }
 
+    private void TogglePause() => SetPaused(!_isPaused);
+
+    private void SetPaused(bool paused)
+    {
+        if (IsDisposed || _isPaused == paused) return;
+        _isPaused = paused;
+        _btnPause.IsSelected = paused;
+        _btnPause.Text = paused ? "RESUME" : "PAUSE (P)";
+
+        if (paused)
+        {
+            _countdownTimer.Stop();
+            Control activeView = _deathWarningOverlay.Visible
+                ? _deathWarningOverlay
+                : (_specialSplashOverlay.Visible ? _specialSplashOverlay : _quizContainer);
+            _pauseOverlay.ShowPaused(this, activeView);
+        }
+        else
+        {
+            _pauseOverlay.HidePaused();
+            if (!_answered && _session.Config.TimerSeconds > 0 && !_deathWarningOverlay.Visible && !_specialSplashOverlay.Visible)
+                _countdownTimer.Start();
+        }
+    }
+
+    private Question GetCurrentQuestion() =>
+        _isReattempt ? _session.ActiveReattemptQuestion! : _session.ActiveTile!.Question;
+
+    private Task DelayWithPauseAsync(int totalMs, CancellationToken ct) =>
+        AuroraTheme.DelayWithPauseAsync(totalMs, () => _isPaused, ct);
+
     private void HandleHumanOptionSelected(int optionIndex)
     {
-        if (_answered || _session.Scoreboard.CurrentTeam.IsBot)
+        if (_answered || _isPaused || _session.Scoreboard.CurrentTeam.IsBot)
             return;
 
         _countdownTimer.Stop();
-        string correctText = (_isReattempt ? _session.ActiveReattemptQuestion! : _session.ActiveTile!.Question).Options[
-            (_isReattempt ? _session.ActiveReattemptQuestion! : _session.ActiveTile!.Question).CorrectOptionIndex];
+        Question current = GetCurrentQuestion();
+        string correctText = current.Options[current.CorrectOptionIndex];
         TurnResolutionResult res = _session.SubmitAnswer(optionIndex, isTimedOut: false);
         ShowResolutionFeedback(res, correctText);
     }
 
     private void OnCountdownTick(object? sender, EventArgs e)
     {
-        if (_answered)
+        if (_answered || _isPaused)
         {
             _countdownTimer.Stop();
             return;
@@ -494,8 +554,8 @@ public sealed class FrmQuestionModal : Form
             _lblTimer.Text = "0s";
             _timerBarFill.Width = 0;
 
-            string correctText = (_isReattempt ? _session.ActiveReattemptQuestion! : _session.ActiveTile!.Question).Options[
-                (_isReattempt ? _session.ActiveReattemptQuestion! : _session.ActiveTile!.Question).CorrectOptionIndex];
+            Question current = GetCurrentQuestion();
+            string correctText = current.Options[current.CorrectOptionIndex];
             TurnResolutionResult res = _session.SubmitAnswer(-1, isTimedOut: true);
             ShowResolutionFeedback(res, correctText);
             return;
@@ -541,6 +601,23 @@ public sealed class FrmQuestionModal : Form
 
     private void OnModalKeyDown(object? sender, KeyEventArgs e)
     {
+        if (e.KeyCode == Keys.P)
+        {
+            TogglePause();
+            e.Handled = true;
+            return;
+        }
+
+        if (_isPaused)
+        {
+            if (e.KeyCode is Keys.Enter or Keys.Space)
+            {
+                SetPaused(false);
+                e.Handled = true;
+            }
+            return;
+        }
+
         if (_deathWarningOverlay.Visible)
         {
             if (e.KeyCode is Keys.Enter or Keys.Space)
@@ -591,6 +668,8 @@ public sealed class FrmQuestionModal : Form
     protected override void OnPaint(PaintEventArgs e)
     {
         AuroraTheme.PaintAuroraBackground(e.Graphics, ClientRectangle);
+        // Ve hoa tiet nen chim kieu Office theo dung chu de cau hoi hien tai
+        CategoryDoodleRenderer.PaintCategoryWatermark(e.Graphics, ClientRectangle, _currentCategoryId, _currentCategoryName, alphaBoost: 18);
     }
 
     protected override void Dispose(bool disposing)

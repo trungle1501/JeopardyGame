@@ -22,7 +22,6 @@ public sealed class FrmStartSetup : Form
     private List<string> _selectedCategoryIds = new();
     private bool _hasRolledFirstTurn = false;
     private int _startingTurnIndex = 0;
-    private string? _rolledHostName;
     private bool _isFullscreen;
 
     private readonly Label _lblHumanCount;
@@ -277,7 +276,7 @@ public sealed class FrmStartSetup : Form
         botBtnRow.RowStyles.Add(new RowStyle(SizeType.Percent, 100f));
         for (int i = 0; i < 3; i++) botBtnRow.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.33f));
 
-        (string Label, BotDifficulty Diff)[] diffs = { ("Easy (60%)", BotDifficulty.Easy), ("Medium (70%)", BotDifficulty.Medium), ("Hard (90%)", BotDifficulty.Hard) };
+        (string Label, BotDifficulty Diff)[] diffs = { ("Easy", BotDifficulty.Easy), ("Medium", BotDifficulty.Medium), ("Hard", BotDifficulty.Hard) };
         for (int i = 0; i < 3; i++)
         {
             var btn = new NeonButton
@@ -606,29 +605,32 @@ public sealed class FrmStartSetup : Form
         _botCount = newBots;
         _hasRolledFirstTurn = false;
         _startingTurnIndex = 0;
-        _rolledHostName = null;
         RefreshSetupControls();
+    }
+
+    private string GetCurrentParticipantDisplayName(int index)
+    {
+        if (index >= 0 && index < _humanCount)
+        {
+            string raw = _teamNameBoxes[index].Text;
+            return string.IsNullOrWhiteSpace(raw) ? $"Team {index + 1}" : raw.Trim();
+        }
+        int botOrder = Math.Max(1, index - _humanCount + 1);
+        return $"Bot {botOrder} ({_selectedBotDifficulty})";
     }
 
     private void OpenPickHostDiceModal()
     {
-        var participants = new List<string>(_humanCount + _botCount);
-        for (int i = 0; i < _humanCount; i++)
-        {
-            string clean = string.IsNullOrWhiteSpace(_teamNameBoxes[i].Text) ? $"Team {i + 1}" : _teamNameBoxes[i].Text.Trim();
-            participants.Add(clean);
-        }
-        for (int b = 0; b < _botCount; b++)
-        {
-            participants.Add($"Bot {b + 1} ({_selectedBotDifficulty})");
-        }
+        int total = _humanCount + _botCount;
+        var participants = new List<string>(total);
+        for (int i = 0; i < total; i++)
+            participants.Add(GetCurrentParticipantDisplayName(i));
 
         using var modal = new FrmPickHostModal(participants, _controller.RandomProvider, _controller.Audio);
         if (modal.ShowDialog(this) == DialogResult.OK)
         {
             _hasRolledFirstTurn = true;
             _startingTurnIndex = modal.SelectedParticipantIndex;
-            _rolledHostName = participants[_startingTurnIndex];
             RefreshSetupControls();
         }
     }
@@ -639,6 +641,9 @@ public sealed class FrmStartSetup : Form
         _botDiffButtons[0].IsSelected = diff == BotDifficulty.Easy;
         _botDiffButtons[1].IsSelected = diff == BotDifficulty.Medium;
         _botDiffButtons[2].IsSelected = diff == BotDifficulty.Hard;
+
+        // Dong bo lai ten Bot o ket qua Roll Dice neu nguoi choi doi cap do sau khi tung xuc xac
+        RefreshSetupControls();
     }
 
     private void SelectTimer(int seconds)
@@ -798,10 +803,18 @@ public sealed class FrmStartSetup : Form
 
         _btnContinue.Enabled = _controller.HasAnySavedSession();
 
+        // Dong bo lai nut Mute va thanh am luong moi khi quay ve tu man hinh ban choi
+        _sliderVolume.Value = _controller.Audio.VolumePercent;
+        _lblVolumePct.Text = $"{_controller.Audio.VolumePercent}%";
+        _btnMute.Text = _controller.Audio.IsMuted ? "UNMUTE" : "MUTE";
+        _btnMute.IsSelected = _controller.Audio.IsMuted;
+
         _btnStart.Enabled = _hasRolledFirstTurn;
-        if (_hasRolledFirstTurn && !string.IsNullOrEmpty(_rolledHostName))
+        if (_hasRolledFirstTurn && _startingTurnIndex >= 0 && _startingTurnIndex < total)
         {
-            _btnPickHost.Text = $"FIRST TURN: {_rolledHostName.ToUpperInvariant()} (RE-ROLL)";
+            // Luon tinh lai ten hien thi tu thiet lap hien tai (ten doi / cap do bot) de tranh lech du lieu
+            string rolledHostName = GetCurrentParticipantDisplayName(_startingTurnIndex);
+            _btnPickHost.Text = $"FIRST TURN: {rolledHostName.ToUpperInvariant()} (RE-ROLL)";
             _btnPickHost.IsSelected = true;
             _btnStart.Text = "▶   START GAME";
             _btnStart.Font = AuroraTheme.CreateDisplayFont(20f);

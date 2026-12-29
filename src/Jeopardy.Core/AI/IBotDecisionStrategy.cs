@@ -89,7 +89,7 @@ public abstract class BotDecisionStrategyBase : IBotDecisionStrategy
 public sealed class EasyBotStrategy : BotDecisionStrategyBase
 {
     public override BotDifficulty Difficulty => BotDifficulty.Easy;
-    public override string DisplayName => "Easy Bot (60%)";
+    public override string DisplayName => "Easy Bot";
 
     public EasyBotStrategy(double accuracyRate = 0.60) : base(accuracyRate) { }
 
@@ -108,7 +108,7 @@ public sealed class EasyBotStrategy : BotDecisionStrategyBase
 public sealed class MediumBotStrategy : BotDecisionStrategyBase
 {
     public override BotDifficulty Difficulty => BotDifficulty.Medium;
-    public override string DisplayName => "Medium Bot (70%)";
+    public override string DisplayName => "Medium Bot";
 
     public MediumBotStrategy(double accuracyRate = 0.70) : base(accuracyRate) { }
 
@@ -129,7 +129,7 @@ public sealed class MediumBotStrategy : BotDecisionStrategyBase
 public sealed class HardBotStrategy : BotDecisionStrategyBase
 {
     public override BotDifficulty Difficulty => BotDifficulty.Hard;
-    public override string DisplayName => "Hard Bot (90%)";
+    public override string DisplayName => "Hard Bot";
 
     public HardBotStrategy(double accuracyRate = 0.90) : base(accuracyRate) { }
 

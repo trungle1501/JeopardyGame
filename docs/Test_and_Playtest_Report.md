@@ -1,60 +1,59 @@
-# Báo cáo Kiểm thử, Ma trận Truy vết (EP/BVA/State), Playtest & Bug Log
+# Báo cáo Kiểm thử 4 Tầng, Dữ liệu Test, Playtest, Bug Log & Benchmark
 
-## 1. Ma trận Truy vết Luật chơi ↔ Ca kiểm thử ↔ Mã nguồn (36 Test Cases thực thi)
-
-| TC-ID | Luật chơi / Bất biến | Kỹ thuật | Lớp/Hàm đối ứng | Trạng thái |
-| :--- | :--- | :--- | :--- | :--- |
-| `TC01` | 1 Human + 0 Bot bị chặn (`InvalidGameConfigException`) | BVA | `GameConfig..ctor` | PASS |
-| `TC02` | 1 Human + 1 Bot hợp lệ (`Total == 2`) | BVA | `GameConfig..ctor` | PASS |
-| `TC03` | Tổng > 4 đội bị chặn (`InvalidGameConfigException`) | BVA | `GameConfig..ctor` | PASS |
-| `TC04` | Làm tròn lên `Math.Ceiling` trên số lẻ dương (`105/2=53`) & lẻ âm (`-105/2=-52`) | BVA / Mutation | `ScoreCalculator.DivideCeiling` | PASS |
-| `TC05` | Sai câu thường cho phép điểm số nguyên âm (`100 - 300 = -200`) | EP | `StandardScoreEffect.Apply` | PASS |
-| `TC06` | `DoubleScoreEffect` nhân đôi điểm dương (`350 -> 700`) | EP | `DoubleScoreEffect.Apply` | PASS |
-| `TC07` | `HalveScoreEffect` chia đôi làm tròn Ceiling (`255 -> 128`) | BVA | `HalveScoreEffect.Apply` | PASS |
-| `TC08` | `LoseTurnEffect` gắn cờ và bỏ đúng 1 lượt kế tiếp của đội | State | `LoseTurnEffect`, `PlayerScoreboard` | PASS |
-| `TC09` | `BonusOrPenaltyEffect` chặn chặt trong biên `[-300, +300]` | BVA | `BonusOrPenaltyEffect.Apply` | PASS |
-| `TC10` | `DeathQuestionEffect` trả lời sai loại đội ngay lập tức | State | `DeathQuestionEffect.Apply` | PASS |
-| `TC11` | Biên xác suất Bot `Easy (0.60)`, `Medium (0.70)`, `Hard (0.90)` | BVA / Mutation | `BotDecisionStrategyBase.ChooseAnswerIndex` | PASS |
-| `TC12` | Hội tụ thống kê 6.000 mẫu/cấp với `SystemRandomProvider` (CSPRNG) | Statistical | `SystemRandomProvider`, `BotStrategyFactory` | PASS |
-| `TC13` | Guard cấm gọi `SubmitAnswer` khi đang ở `SelectingTileState` | State Guard | `SelectingTileState.SubmitAnswer` | PASS |
-| `TC14` | Cấm mở lại ô đã trả lời (`TileAlreadyAnsweredException`) | Invariant | `BoardTile.EnsureAvailable` | PASS |
-| `TC15` | Luồng `DeathWarning` chặn trả lời trước xác nhận; loại đội cuối thắng ngay | State Guard | `DeathWarningState`, `GameSession` | PASS |
-| `TC16` | Hết 25 ô ở **Chaos Mode**, hiệu Top 1–2 = `200` → mở `Reattempt` chọn từ `MissedQuestions` | BVA | `GameSession`, `ReattemptSelector` | PASS |
-| `TC17` | Ở **Chaos Mode**, 0 câu sai + hiệu ≤ 200 → `Reattempt` fallback sang `AnsweredQuestions` | Edge Case | `ReattemptSelector.SelectReattemptQuestion` | PASS |
-| `TC18` | Hiệu Top 1–2 > 200 → không mở `Reattempt`, vào thẳng `Finished` | BVA | `PlayerScoreboard.ShouldTriggerReattempt` | PASS |
-| `TC19` | **Live OCP:** Đăng ký `ITileEffect` mới vào Factory chạy thật, 0 sửa Core | OCP | `TileEffectFactory.RegisterEffect` | PASS |
-| `TC20` | `StartingTurnIndex` gán từ kết quả tung xúc xắc đặt đúng đội đi đầu tiên | EP / State | `GameConfig.StartingTurnIndex`, `PlayerScoreboard` | PASS |
-| `TC21` | **Classic Mode** không bao giờ kích hoạt `Reattempt` dù hiệu Top 1–2 ≤ 200 | Mode Rule | `GameSession.ResolveTileOutcome` | PASS |
-| `IT01` | Save/Load JSON Round-Trip khôi phục 100% điểm, ô, cờ, lượt | Integration | `JsonSaveStorage`, `GameSession.RestoreFromSnapshot` | PASS |
-| `IT02` | Đủ 2 Slot Save → lưu lần 3 tự động ghi đè Slot cũ hơn + Xóa Slot | Integration | `JsonSaveStorage.SaveSession/DeleteSlot` | PASS |
-| `IT03` | Tệp Save hỏng cú pháp → ném `SaveCorruptedException` an toàn | Fault/Error | `JsonSaveStorage.LoadSession` | PASS |
-| `IT04` | Top 3 High Scores lưu bền vững và cho phép các điểm bằng nhau | Integration | `JsonHighScoreRepository.RecordWinningScore` | PASS |
-| `IT05` | Đọc thật 10 tệp JSON câu hỏi (200 câu) & `balance_config.json` | Integration | `JsonQuestionBankLoader`, `JsonBalanceConfigLoader` | PASS |
-| `REG01` | Mọi đội cùng dính `SkipNextTurn` không gây vòng lặp vô hạn | Regression | `PlayerScoreboard.AdvanceToNextActiveTurn` | PASS |
-| `REG02` | Hủy đăng ký Observer không gây NullRef hay gọi callback thừa | Regression | `GameSession.OnBoardUpdated` | PASS |
+> Kết quả đo thực tế trên cấu hình **Release / .NET 8.0**: **65 / 65 PASS** (`Failed: 0`, `Skipped: 0`, `Total time: 9.7728 s`), biên dịch Release `0 Warning, 0 Error` (`4.23 s`).
 
 ---
 
-## 2. Bảng Kịch bản Chơi thử (Playtest Matrix — 8 Kịch bản Chuẩn / Biên / Lỗi)
+## 1. Cấu trúc Kiểm thử 4 Tầng & Bộ Dữ liệu `TestData/`
 
-| ID | Nhóm | Kịch bản kiểm thử thực tế | Kết quả mong đợi | Kết quả thực tế |
-| :--- | :--- | :--- | :--- | :--- |
-| `PT01` | Chuẩn | Chọn 1 Human + giảm Bot về 0, thử bấm `START GAME` trước & sau khi `Roll Dice` trên `FrmStartSetup` | Tự giữ tối thiểu 1 Bot; khóa nút `START GAME` cho đến khi hoàn tất `FrmPickHostModal` | Đạt |
-| `PT02` | Chuẩn | Nghe nhạc nền 30s tại `FrmStartSetup`, kéo slider âm lượng, bấm `Mute`, bấm `Start Game` | Nhạc lặp sau 3s nghỉ, chỉnh volume mượt, vào màn `FrmRulesOverview` đúng chế độ rồi tắt BGM khi vào bàn chơi | Đạt |
-| `PT03` | Chuẩn | Chọn Customize 5/10 chủ đề JSON, chơi đủ 25 ô ở cả Chaos Mode và Classic Mode với Bot (1H+1B) | Bot tự chọn ô & trả lời async mượt không treo UI; 2 bảng How-to-Play đúng luật từng chế độ | Đạt |
-| `PT04` | Biên | Mở ô Câu hỏi Tử thần → hiện màn hình Đầu lâu → trả lời sai | Đội bị đánh dấu `[ELIMINATED]`; nếu còn 1 đội thì vào thẳng Podium | Đạt |
-| `PT05` | Biên | Kết thúc 25 ô với hiệu điểm Top 1–2 ≤ 200 ở Chaos Mode vs Classic Mode | Chaos Mode tự động bật `REATTEMPT TIE-BREAKER!`; Classic Mode kết thúc thẳng về Podium | Đạt |
-| `PT06` | Biên | Bấm `END GAME` và bấm nút `X` cửa sổ giữa trận → chọn `SAVE & EXIT` → tắt mở lại app → `Continue` | Quay về Start an toàn 0 crash; Load khôi phục 100% bàn cờ & điểm | Đạt |
-| `PT07` | Lỗi | Lưu 3 phiên liên tiếp khi chỉ có tối đa 2 slot, sau đó vào `Settings` xóa Slot 1 | Phiên 3 tự ghi đè slot cũ nhất; xóa Slot 1 cập nhật UI ngay | Đạt |
-| `PT08` | Lỗi | Cố ý sửa hỏng `save_slot_1.json` rồi bấm `Settings` / `Load` | Hiện cảnh báo lịch sự `Corrupted Save File`, 0 crash app | Đạt |
+| Tầng | Thư mục / Tệp | Mục tiêu kiểm chứng |
+| :--- | :--- | :--- |
+| **Tầng 0: Fixtures** | `tests/Jeopardy.Core.Tests/TestData/*.json` | 7 tệp JSON ngoài: `valid_balance_custom.json`, `corrupt_balance_syntax.json`, `invalid_balance_values.json`, `corrupt_save_syntax.json`, `corrupt_save_missing_fields.json`, `invalid_questions_pack.json`, `benchmark_scenarios.json`. |
+| **Tầng 1: Unit & State** | `Unit/CoreDomainUnitTests.cs`, `Unit/StateMachineAndGuardTests.cs` | EP/BVA cho `GameConfig`, `ScoreCalculator`, 6 `ITileEffect`, `Participant`, AI heuristics, Live OCP, eager unique-ID check và ma trận Guard của 5 lớp `GameRoundState` (`TC01–TC27`, `SM01–SM06`). |
+| **Tầng 2: Integration** | `Integration/PersistenceAndDataIntegrationTests.cs` | Save/Load round-trip (cả pha `Reattempt`), 2-slot auto-overwrite, JSON hỏng/thiếu trường/mảng `Tiles: null`, cấu hình cân bằng tùy chỉnh, gói câu hỏi lỗi, Top 3 HighScore, kiểm định đủ 200 câu hỏi thật (`IT01–IT10`). |
+| **Tầng 3: Regression** | `Regression/RegressionAndMutationTests.cs` | Chống vòng lặp vô hạn `SkipNextTurn`, hủy Observer an toàn, đổi cấp độ Bot runtime, cô lập phiên khi Replay, chặn khôi phục `SelectingTile` rỗng (`REG01–REG05`). |
+| **Tầng 4: Benchmark** | `Benchmarks/StatisticalAndPerformanceBenchmarks.cs` | Kiểm định thống kê $\chi^2$ cho CSPRNG & Fisher-Yates, hội tụ Monte Carlo AI Bot, thông lượng 1.000 ván headless, độ trễ Save/Load (`BM01–BM05`). |
 
 ---
 
-## 3. Nhật ký Lỗi (Bug Log — 4 Lỗi thực tế & Kiểm chứng Regression)
+## 2. Kết quả Benchmark Thực nghiệm (`docs/benchmark_results.json`)
 
-| Bug-ID | Bước tái hiện | Nguyên nhân gốc (Root Cause) | Commit / Vị trí sửa | Regression Test | Kết quả |
+| Mã | Nội dung đo đạc | Cấu hình | Kết quả thực đo | Ngưỡng kiểm định | Trạng thái |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `BUG-01` | Cả 2 đội cùng dính `LoseTurn` trước khi xoay lượt | Vòng lặp tìm đội kế tiếp không có giới hạn `maxProbes` | `PlayerScoreboard.AdvanceToNextActiveTurn` (thêm guard `maxProbes = count * 2`) | `REG01` | Đã sửa & PASS |
-| `BUG-02` | Đóng `FrmGameBoard` rồi mở ván mới khiến handler cũ vẫn nhận sự kiện | Chưa gỡ đăng ký event Observer trong `FormClosing`/`Dispose` | `FrmGameBoard.UnsubscribeSessionEvents`, `GameController.DetachCurrentSession` | `REG02` | Đã sửa & PASS |
-| `BUG-03` | Người chơi bấm `End Game` đúng lúc Bot đang `Task.Delay(850)` | Bot tiếp tục gọi `OpenQuestionModal` trên Form đã đóng | `FrmGameBoard._botCts.Cancel()` + kiểm tra `_exitingToStart` | `PT06` | Đã sửa & PASS |
-| `BUG-04` | Chia đôi điểm số nguyên lẻ âm (`-105 / 2`) bằng phép chia nguyên C# | Phép `/` kiểu `int` cắt về 0 (`-52`), nhưng với dương `105/2 = 52` (sai yêu cầu Ceiling `53`) | `ScoreCalculator.DivideCeiling` dùng `(int)Math.Ceiling(score / divisor)` trên `decimal` | `TC04`, `TC07` | Đã sửa & PASS |
+| `BM01` | Độ đồng đều CSPRNG `NextInt(0, 25)` | 100.000 mẫu, 25 ô | $\chi^2 = 13.4555$, biên `[3913, 4100]`, `11 ms` | $\chi^2 < 51.18$ ($\alpha = 0.001$) | PASS |
+| `BM02` | Phân bố không gian Fisher-Yates (`DeathQuestion`) | 10.000 bảng Chaos | $\chi^2 = 13.0300$, biên `[374, 429]`, `358 ms` | Đủ 10/25 ô đặc biệt; $\chi^2 < 51.18$ | PASS |
+| `BM03` | Hội tụ xác suất AI Bot (`Easy / Medium / Hard`) | 30.000 lượt / cấp | `0.5982` / `0.7028` / `0.9002` ($\Delta \le 0.0028$) | $\|\Delta\| \le 0.015$ | PASS |
+| `BM04` | Thông lượng mô phỏng headless trọn ván | 1.000 ván (500 Chaos + 500 Classic) | `23.884` lượt, `41` Reattempt, `204 ms` (`0.2042 ms/ván`, `4.896,4 ván/s`) | `< 20.0 ms/ván`, `0` softlock | PASS |
+| `BM05` | Độ trễ tuần tự hóa Save/Load JSON | 500 vòng lặp | `9.961 bytes`; Save `1.6210 ms`, Load+Restore `15.0209 ms` (tổng `16.6419 ms`) | `< 25.0 ms/vòng` | PASS |
+
+---
+
+## 3. Nhật ký Lỗi (Bug Log — 9 Lỗi thực tế phát hiện qua Kiểm thử & Rà soát mã nguồn)
+
+| Bug-ID | Mô tả / Bước tái hiện | Nguyên nhân gốc (Root Cause) | Vị trí sửa | Kiểm chứng | Trạng thái |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `BUG-01` | Cả 2 đội cùng dính `LoseTurn` trước khi xoay lượt | Vòng lặp tìm đội kế tiếp thiếu giới hạn `maxProbes` | `PlayerScoreboard.AdvanceToNextActiveTurn` | `REG01` | PASS |
+| `BUG-02` | Đóng `FrmGameBoard` rồi mở ván mới khiến handler cũ vẫn bắn | Thiếu gỡ đăng ký sự kiện Observer khi đóng Form | `FrmGameBoard.UnsubscribeSessionEvents` | `REG02` | PASS |
+| `BUG-03` | Bấm `End Game` đúng lúc Bot đang `Task.Delay(850)` | Bot vẫn gọi mở modal trên Form đã đóng | `FrmGameBoard._botCts.Cancel()` + `_exitingToStart` | `PT06` | PASS |
+| `BUG-04` | Chia đôi số lẻ âm/dương bằng phép `/` nguyên C# | Phép `/` cắt về `0`, không hướng $+\infty$ (`Math.Ceiling`) | `ScoreCalculator.DivideCeiling` trên `decimal` | `TC04`, `TC07` | PASS |
+| `BUG-05` | Mở modal Podium/Reattempt ngay trong khi `FrmQuestionModal` chưa đóng | Gọi `BeginInvoke` trong sự kiện `OnReattemptStarted`/`OnGameFinished` | Hoãn chuyển màn tới sau `modal.ShowDialog(this)` trong `FrmGameBoard` | Kiểm tra build & luồng | Đã sửa |
+| `BUG-06` | Nhạc nền MCI 30s không tự lặp với khoảng nghỉ 3s | `System.Threading.Timer` gọi `mciSendString` từ ThreadPool khác thread mở alias | Chuyển sang `System.Windows.Forms.Timer` chạy trên UI thread | Kiểm tra build & luồng | Đã sửa |
+| `BUG-07` | Rò rỉ GDI+ `Font`/control khi `RefreshBoardTiles()` & `Controls.Clear()` | Cấp phát 25 `Font` mới mỗi lượt, không dispose control con khi `Clear()` | Cache `_tileValueFont`/`_tileClaimedFont`, thêm `AuroraTheme.ClearAndDispose` | Kiểm tra build & rà soát | Đã sửa |
+| `BUG-08` | JSON save có `"Tiles": null` gây `ArgumentNullException` ở `FrmSettings.ListSlots` | `ReadSnapshotStrict` chỉ kiểm `Columns.Count == 5`, chưa kiểm `c.Tiles != null` | Bổ sung kiểm tra lồng nhau trong `ReadSnapshotStrict` & `RestoreFromSnapshot` | `IT10`, `REG05` | PASS |
+| `BUG-09` | Nút `Mute`/âm lượng ở `FrmStartSetup` lệch trạng thái sau khi quay về từ bàn chơi | `RefreshSetupControls()` chưa đồng bộ lại từ `_controller.Audio` | Đồng bộ lại `_sliderVolume`, `_lblVolumePct`, `_btnMute` | Kiểm tra build & rà soát | Đã sửa |
+| `BUG-10` | `CategoryPack` chỉ phát hiện trùng ID khi bắt đầu ván thay vì lúc nạp kho | Thiếu kiểm tra số ID phân biệt trong constructor `CategoryPack` | Kiểm tra `Distinct().Count() >= 5` ngay tại constructor | `TC27` | PASS |
+
+---
+
+## 4. Bảng Kịch bản Chơi thử (Playtest Matrix — 8 Kịch bản)
+
+| ID | Nhóm | Kịch bản kiểm thử thực tế | Kết quả mong đợi | Kết quả |
+| :--- | :--- | :--- | :--- | :--- |
+| `PT01` | Chuẩn | Chọn 1 Human + giảm Bot về 0, thử bấm `START GAME` trước/sau `Roll Dice` | Tự giữ ≥ 1 Bot; khóa `START GAME` tới khi hoàn tất `FrmPickHostModal` | Đạt |
+| `PT02` | Chuẩn | Kiểm tra nhạc nền 30s, kéo thanh âm lượng, `Mute`, vào game | Nhạc nghỉ 3s trước khi lặp, chỉnh âm lượng mượt, dừng BGM khi vào bàn | Đạt |
+| `PT03` | Chuẩn | Chọn 5/10 chủ đề, chơi đủ 25 ô ở cả Chaos Mode và Classic Mode | Bot chạy async mượt; `FrmRulesOverview` đúng luật từng chế độ | Đạt |
+| `PT04` | Biên | Mở Câu hỏi Tử thần → xác nhận màn Đầu lâu → trả lời sai | Đội bị `[ELIMINATED]`; còn 1 đội chuyển Podium | Đạt |
+| `PT05` | Biên | Kết thúc 25 ô với hiệu Top 1–2 ≤ 200 ở Chaos vs Classic | Chaos mở `REATTEMPT TIE-BREAKER!`; Classic kết thúc thẳng | Đạt |
+| `PT06` | Biên | Bấm `END GAME` / nút `X` → `SAVE & EXIT` → mở lại → `Continue` | Thoát an toàn; nạp lại khôi phục đầy đủ điểm, ô, lượt | Đạt |
+| `PT07` | Lỗi | Lưu 3 phiên liên tiếp khi tối đa 2 slot → xóa Slot 1 | Phiên 3 đè slot cũ nhất; xóa Slot 1 cập nhật UI ngay | Đạt |
+| `PT08` | Lỗi | Sửa hỏng `save_slot_1.json` rồi mở `Settings` / `Load` | Cảnh báo `Corrupted Save File`, không văng ứng dụng | Đạt |

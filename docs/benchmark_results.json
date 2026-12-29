@@ -1,0 +1,55 @@
+{
+  "generatedAtUtc": "2026-12-29T01:30:31Z",
+  "configuration": "Release",
+  "runtime": ".NET 8.0",
+  "totalTests": 65,
+  "passedTests": 65,
+  "failedTests": 0,
+  "skippedTests": 0,
+  "fullSuiteDurationSec": 9.7728,
+  "cleanReleaseBuildSec": 4.23,
+  "benchmarks": {
+    "BM01_CSPRNG_Uniformity": {
+      "samples": 100000,
+      "bins": 25,
+      "expectedPerBin": 4000.0,
+      "chiSquare": 13.4555,
+      "criticalAlpha001": 51.18,
+      "minCount": 3913,
+      "maxCount": 4100,
+      "elapsedMs": 11
+    },
+    "BM02_FisherYates_BoardFairness": {
+      "chaosBoards": 10000,
+      "specialTilesPerBoard": 10,
+      "deathExpectedPerCell": 400.0,
+      "deathChiSquare": 13.0300,
+      "criticalAlpha001": 51.18,
+      "minCell": 374,
+      "maxCell": 429,
+      "elapsedMs": 358
+    },
+    "BM03_BotMonteCarlo": [
+      { "difficulty": "Easy", "trials": 30000, "target": 0.6000, "empirical": 0.5982, "delta": -0.0018, "elapsedMs": 7 },
+      { "difficulty": "Medium", "trials": 30000, "target": 0.7000, "empirical": 0.7028, "delta": 0.0028, "elapsedMs": 4 },
+      { "difficulty": "Hard", "trials": 30000, "target": 0.9000, "empirical": 0.9002, "delta": 0.0002, "elapsedMs": 3 }
+    ],
+    "BM04_HeadlessThroughput": {
+      "fullGames": 1000,
+      "chaosGames": 500,
+      "classicGames": 500,
+      "totalTurns": 23884,
+      "reattemptsTriggered": 41,
+      "totalMs": 204,
+      "avgMsPerGame": 0.2042,
+      "gamesPerSec": 4896.4
+    },
+    "BM05_SaveLoadLatency": {
+      "roundTrips": 500,
+      "payloadBytes": 9961,
+      "avgSaveMs": 1.6210,
+      "avgLoadMs": 15.0209,
+      "avgTotalMs": 16.6419
+    }
+  }
+}
